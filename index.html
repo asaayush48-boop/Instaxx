@@ -395,9 +395,58 @@
     .story-bottom-bar { padding: 12px 14px 18px; display: flex; gap: 12px; align-items: center; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%); z-index: 10; }
     .story-action-btn { display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 21px; cursor: pointer; flex-shrink: 0; }
     .story-action-btn span { font-size: 10.5px; font-weight: 600; margin-top: 2px; }
+
+    /* 2-SECOND ANIMATED SPLASH SCREEN */
+    #instax-splash {
+      position: fixed; inset: 0; background: #000000; z-index: 99999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    #instax-splash.hide-splash { opacity: 0; transform: scale(1.06); pointer-events: none; }
+    .splash-logo-wrap { position: relative; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .splash-ring {
+      position: absolute; inset: 0; border-radius: 26px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #0095f6);
+      animation: splashSpin 2s linear infinite; padding: 3px;
+    }
+    .splash-icon-box {
+      position: relative; width: 84px; height: 84px; border-radius: 23px; background: #09090b;
+      display: flex; align-items: center; justify-content: center; font-size: 36px; color: #fff;
+      animation: splashPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .splash-x {
+      position: absolute; bottom: 10px; right: 12px; font-size: 22px; font-weight: 900;
+      background: linear-gradient(90deg, #00f2fe, #ec4899);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .splash-title {
+      font-family: 'Grand Hotel', cursive; font-size: 46px;
+      background: linear-gradient(45deg, #f09433, #dc2743, #bc1888, #0095f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: splashFadeUp 0.6s ease 0.15s both;
+    }
+    .splash-loader { width: 110px; height: 3px; background: #1f1f23; border-radius: 4px; overflow: hidden; margin-top: 14px; }
+    .splash-loader span { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #0095f6, #ec4899); animation: splashBar 1.8s ease forwards; }
+    @keyframes splashSpin { 0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); } }
+    @keyframes splashPop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes splashFadeUp { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes splashBar { to { width: 100%; } }
   </style>
 </head>
 <body>
+
+  <!-- 2-SECOND ANIMATED SPLASH SCREEN -->
+  <div id="instax-splash">
+    <div class="splash-logo-wrap">
+      <div class="splash-ring"></div>
+      <div class="splash-icon-box">
+        <i class="fa-solid fa-camera-retro"></i>
+        <span class="splash-x">X</span>
+      </div>
+    </div>
+    <div class="splash-title">InstaX</div>
+    <div class="splash-loader"><span></span></div>
+  </div>
 
   <!-- AUTHENTICATION SCREEN -->
   <div id="auth-screen">
@@ -2731,6 +2780,17 @@
       if (id === 'music-modal') stopAllMusicPlayback();
       document.getElementById(id).classList.add('hidden');
     }
+
+    // 2-SECOND SPLASH SCREEN AUTO-HIDE
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const sp = document.getElementById('instax-splash');
+        if (sp) {
+          sp.classList.add('hide-splash');
+          setTimeout(() => sp.remove(), 500);
+        }
+      }, 2000);
+    });
   </script>
 </body>
 </html>
