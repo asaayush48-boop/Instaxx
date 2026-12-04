@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="InstaX Community - Independent student web project for sharing photos, reels, and messages." />
+  <title>InstaX Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Grand+Hotel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #121212;
+      --surface-2: #1c1c1e;
+      --border: #262626;
+      --text: #f5f5f5;
+      --text-muted: #9e9e9e;
+      --primary: #0095f6;
+      --indigo: #4f5bd5;
+      --danger: #ed4956;
+      --gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    [data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-2: #efefef;
+      --border: #e2e2e2;
+      --text: #000000;
+      --text-muted: #737373;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 68px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+
+    /* Admin-Granted Colorful Name Styles */
+    .cname-rainbow {
+      background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #007aff, #af52de);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+    .cname-gold {
+      background: linear-gradient(90deg, #f59e0b, #fde047, #d97706);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+    .cname-cyber {
+      background: linear-gradient(90deg, #00f2fe, #4facfe, #0095f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+    .cname-rose {
+      background: linear-gradient(90deg, #ff0844, #ffb199);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+    .cname-emerald {
+      background: linear-gradient(90deg, #10b981, #a7f3d0, #059669);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+
+    @keyframes pageFadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0.4; transform: translateX(100%); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes bottomSheetUp {
+      from { opacity: 0; transform: translateY(45px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bigHeartBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+      25% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.18); }
+      60% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.95); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    main { animation: pageFadeSlide 0.26s var(--spring) both; }
+
+    .verified-badge { display: inline-flex; align-items: center; margin-left: 5px; vertical-align: middle; flex-shrink: 0; }
+    .verified-badge svg { width: 16px; height: 16px; fill: #0095f6; }
+
+    .viral-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: #fff; font-size: 10px; font-weight: 700;
+      padding: 2px 7px; border-radius: 10px; margin-left: 6px;
+    }
+
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 13.5px; transition: transform 0.12s var(--spring), opacity 0.15s; }
+    .btn:active { transform: scale(0.95); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 13px; font-size: 12.5px; border-radius: 8px; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+
+    /* Auth Screen */
+    #auth-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; background: var(--bg); z-index: 999; position: fixed; inset: 0; max-width: 480px; margin: auto; }
+    .brand-logo { font-family: 'Grand Hotel', cursive; font-size: 52px; text-align: center; margin-bottom: 6px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .safe-community-tag { text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 20px; }
+    .auth-msg { font-size: 13px; text-align: center; margin-bottom: 12px; min-height: 18px; font-weight: 600; }
+
+    header.app-topbar { position: sticky; top: 0; background: var(--bg); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+    header.app-topbar .logo { font-family: 'Grand Hotel', cursive; font-size: 29px; }
+    .badge-dot { position: absolute; top: -4px; right: -6px; background: var(--danger); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 10px; font-weight: 700; }
+
+    .stories-bar { display: flex; gap: 12px; padding: 8px 16px 12px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+    .stories-bar::-webkit-scrollbar { display: none; }
+    .story-item { display: flex; flex-direction: column; align-items: center; min-width: 68px; cursor: pointer; }
+    .story-ring { width: 66px; height: 66px; border-radius: 50%; padding: 2.5px; background: var(--gradient); position: relative; }
+    .story-ring.seen { background: var(--border); }
+    .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--bg); }
+    .add-story-icon { position: absolute; bottom: 0; right: 0; background: var(--text); color: var(--bg); width: 21px; height: 21px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid var(--bg); }
+    .story-name { font-size: 11.5px; margin-top: 5px; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Feed Post */
+    .post-card { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .post-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+    .avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    .media-wrapper { position: relative; overflow: hidden; background: #111; }
+    .post-media { width: 100%; max-height: 480px; object-fit: cover; display: block; }
+    .big-heart-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 82px; color: #fff; pointer-events: none; z-index: 15; }
+    .big-heart-overlay.animate { animation: bigHeartBurst 0.8s var(--bounce) forwards; }
+    
+    .post-actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 8px; }
+    .post-actions-left { display: flex; align-items: center; gap: 16px; }
+    .action-icon-btn { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-size: 22px; color: var(--text); transition: transform 0.14s var(--bounce); }
+    .action-icon-btn:active { transform: scale(0.84); }
+    .action-icon-btn i.liked { color: var(--danger); }
+    .action-icon-btn span { font-size: 13px; font-weight: 600; }
+
+    .post-info { padding: 0 14px; font-size: 14px; line-height: 1.45; }
+    .hashtag, .mention-tag { color: var(--primary); font-weight: 500; }
+
+    /* Messages List */
+    .dm-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; position: sticky; top: 0; background: var(--bg); z-index: 50; }
+    .dm-username-title { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .red-status-dot { width: 8px; height: 8px; background: var(--danger); border-radius: 50%; display: inline-block; }
+    .dm-filters { display: flex; gap: 8px; padding: 4px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+    .dm-filters::-webkit-scrollbar { display: none; }
+    .dm-pill { padding: 7px 14px; border-radius: 20px; background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; transition: 0.15s; }
+    .dm-pill.active { background: var(--primary); color: #fff; }
+    .chat-list-item { display: flex; align-items: center; padding: 10px 16px; gap: 12px; cursor: pointer; }
+    .dm-avatar-wrap { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
+    .dm-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .dm-online-badge { position: absolute; bottom: 1px; right: 1px; width: 13px; height: 13px; background: #22c55e; border: 2.5px solid var(--bg); border-radius: 50%; }
+    .dm-section-title { padding: 14px 16px 8px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    /* In-App Camera Studio */
+    #creator-studio-page {
+      position: fixed; inset: 0; background: #000; color: #fff; z-index: 400;
+      max-width: 480px; margin: auto; display: flex; flex-direction: column;
+      justify-content: space-between; animation: slideInRight 0.25s var(--spring) both;
+    }
+    .creator-topbar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 25;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+    }
+    .selected-music-chip {
+      background: rgba(24, 24, 27, 0.9); border: 1px solid #3f3f46;
+      color: #fff; padding: 6px 14px; border-radius: 20px; font-size: 12px;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    }
+    .creator-canvas {
+      flex: 1; background: #09090b; position: relative;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    #live-cam-video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s ease; }
+    #live-cam-video.front-mirror { transform: scaleX(-1); }
+    #captured-preview-img, #captured-preview-video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.2s ease; }
+    .cam-side-tools { position: absolute; right: 14px; top: 72px; z-index: 25; display: flex; flex-direction: column; gap: 14px; }
+    .cam-side-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.22); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; }
+    .rec-timer-pill { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); background: var(--danger); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 14px; z-index: 25; }
+    .active-filter-toast { position: absolute; top: 62px; left: 16px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 12px; z-index: 25; pointer-events: none; }
+
+    .filter-strip { position: absolute; bottom: 10px; left: 0; right: 0; z-index: 25; display: flex; gap: 11px; padding: 8px 14px; overflow-x: auto; scrollbar-width: none; background: linear-gradient(0deg, rgba(0,0,0,0.72) 0%, transparent 100%); }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .filter-bubble { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; width: 64px; }
+    .filter-circle { width: 56px; height: 56px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); overflow: hidden; background: #222; transition: transform 0.15s, border-color 0.15s; }
+    .filter-bubble.active .filter-circle { border-color: #fff; transform: scale(1.09); box-shadow: 0 0 0 2.5px var(--primary); }
+    .filter-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .filter-label { font-size: 10.5px; font-weight: 600; color: #fff; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
+    .filter-bubble.active .filter-label { color: #38bdf8; }
+
+    .creator-bottom-dock { padding: 10px 16px 16px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 25; }
+    .shutter-row { width: 100%; display: flex; justify-content: space-around; align-items: center; }
+    .shutter-outer { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .shutter-inner { width: 58px; height: 58px; border-radius: 50%; background: #fff; transition: 0.15s; }
+    .shutter-outer.reel-mode { border-color: var(--danger); }
+    .shutter-outer.reel-mode .shutter-inner { background: var(--danger); }
+    .shutter-outer.recording .shutter-inner { border-radius: 14px; width: 32px; height: 32px; animation: pulseRec 1s infinite; }
+
+    .mode-switcher-pill { background: #1c1c1f; border-radius: 24px; padding: 4px; display: inline-flex; gap: 4px; }
+    .mode-tab { padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; color: #a1a1aa; cursor: pointer; }
+    .mode-tab.active { background: #27272a; color: #fff; }
+
+    /* Profile Page */
+    #view-profile { min-height: 100vh; transition: background 0.3s ease, color 0.3s ease; position: relative; }
+    #view-profile.ptheme-lavender { background: linear-gradient(180deg, #ead7ff 0%, #f5ecff 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-rose { background: linear-gradient(180deg, #ffd6e0 0%, #ffedf2 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-ocean { background: linear-gradient(180deg, #cfe8ff 0%, #eaf4ff 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-mint { background: linear-gradient(180deg, #c9f7e3 0%, #e8fbf3 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-sunset { background: linear-gradient(180deg, #ffe3c4 0%, #fff2e3 45%, #ffffff 100%); color: #111111; }
+    #view-profile.ptheme-royal { background: linear-gradient(180deg, #dcd6ff 0%, #efecff 45%, #ffffff 100%); color: #111111; }
+
+    .prof-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 16px; position: sticky; top: 0;
+      background: var(--bg); z-index: 80;
+      border-bottom: 1px solid var(--border);
+    }
+    #view-profile.ptheme-lavender .prof-topbar { background: #ead7ff; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+    #view-profile.ptheme-rose .prof-topbar { background: #ffd6e0; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+    #view-profile.ptheme-ocean .prof-topbar { background: #cfe8ff; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+    #view-profile.ptheme-mint .prof-topbar { background: #c9f7e3; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+    #view-profile.ptheme-sunset .prof-topbar { background: #ffe3c4; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+    #view-profile.ptheme-royal .prof-topbar { background: #dcd6ff; color: #111; border-bottom-color: rgba(0,0,0,0.08); }
+
+    #view-profile[class*="ptheme-"] .prof-stats-row span { color: #333; }
+    #view-profile[class*="ptheme-"] .banner-pill-btn,
+    #view-profile[class*="ptheme-"] .prof-3-btns button { background: rgba(0, 0, 0, 0.08); color: #111; }
+    #view-profile[class*="ptheme-"] .prof-tabs-bar { border-color: rgba(0,0,0,0.12); }
+    #view-profile[class*="ptheme-"] .prof-tab-item { color: #666; }
+    #view-profile[class*="ptheme-"] .prof-tab-item.active { color: #111; border-bottom-color: #111; }
+
+    .prof-top-section { padding: 14px 16px 12px; position: relative; z-index: 10; }
+    .prof-avatar-box { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+    .prof-avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border); }
+    .prof-plus-badge { position: absolute; bottom: 0; right: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; border: 2px solid var(--bg); cursor: pointer; }
+    .prof-stats-row { display: flex; justify-content: space-around; flex: 1; text-align: center; padding-left: 10px; }
+    .prof-stats-row div { cursor: pointer; padding: 6px 10px; border-radius: 10px; transition: background 0.15s; }
+    .prof-stats-row div:active { background: var(--surface-2); }
+    .prof-stats-row strong { display: block; font-size: 17px; font-weight: 700; }
+    .prof-stats-row span { font-size: 12.5px; color: var(--text); }
+    .prof-bio-area { margin-top: 10px; font-size: 13.5px; line-height: 1.4; }
+    .banner-pill-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-2); color: var(--text); padding: 6px 12px; border-radius: 18px; font-size: 12.5px; font-weight: 600; margin-top: 8px; cursor: pointer; }
+    .prof-3-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .prof-3-btns button { background: var(--surface-2); color: var(--text); border: none; padding: 9px 6px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    
+    .highlights-row { display: flex; gap: 14px; padding: 14px 16px 8px; overflow-x: auto; scrollbar-width: none; position: relative; z-index: 10; }
+    .highlights-row::-webkit-scrollbar { display: none; }
+    .highlight-item { display: flex; flex-direction: column; align-items: center; min-width: 66px; cursor: pointer; }
+    .highlight-circle { width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid var(--border); padding: 2px; display: flex; align-items: center; justify-content: center; font-size: 22px; overflow: hidden; }
+    .highlight-circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+    .prof-tabs-bar { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 8px; position: relative; z-index: 10; }
+    .prof-tab-item { flex: 1; text-align: center; padding: 12px 0; color: var(--text-muted); font-size: 18px; cursor: pointer; border-bottom: 2px solid transparent; user-select: none; }
+    .prof-tab-item.active { color: var(--text); border-bottom-color: var(--text); }
+
+    /* Subpages */
+    .fullscreen-subpage { position: fixed; inset: 0; background: var(--bg); z-index: 360; max-width: 480px; margin: auto; overflow-y: auto; padding-bottom: 36px; animation: slideInRight 0.25s var(--spring) both; }
+    .subpage-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 15; }
+    
+    .conn-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); position: sticky; top: 53px; background: var(--bg); z-index: 12; }
+    .conn-tab { text-align: center; padding: 13px 8px; font-size: 14px; font-weight: 600; color: var(--text-muted); border-bottom: 2px solid transparent; cursor: pointer; transition: 0.15s; }
+    .conn-tab.active { color: var(--text); border-bottom-color: var(--text); }
+    .conn-user-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 10px; }
+    .conn-user-info { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
+    .conn-user-info img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+
+    /* Highlight Cover & Gallery Upload */
+    .hl-cover-preview-wrap { display: flex; flex-direction: column; align-items: center; padding: 18px 16px 12px; }
+    .hl-cover-ring { width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--border); padding: 3px; overflow: hidden; background: var(--surface-2); }
+    .hl-cover-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .hl-picker-item { aspect-ratio: 1/1; position: relative; overflow: hidden; cursor: pointer; background: var(--surface-2); }
+    .hl-picker-item img, .hl-picker-item video { width: 100%; height: 100%; object-fit: cover; }
+    .hl-check-circle { position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; }
+    .hl-picker-item.selected .hl-check-circle { background: var(--primary); border-color: var(--primary); }
+
+    .settings-group-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); padding: 16px 16px 6px; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; cursor: pointer; font-size: 14.5px; }
+    .settings-row-left { display: flex; align-items: center; gap: 14px; }
+    .settings-row-left i { font-size: 19px; width: 22px; text-align: center; }
+    .settings-row-right { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
+
+    .ig-field-box { border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px; margin-bottom: 12px; background: var(--bg); }
+    .ig-field-box label { display: block; font-size: 11.5px; color: var(--text-muted); margin-bottom: 2px; }
+    .ig-field-box input, .ig-field-box textarea, .ig-field-box select { border: none; background: transparent; padding: 2px 0; margin: 0; font-size: 15px; font-weight: 500; color: var(--text); border-radius: 0; }
+    .ig-edit-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px; font-size: 15px; cursor: pointer; }
+
+    /* Floating Pill Bottom Navigation */
+    nav.bottom-nav { position: fixed; bottom: 8px; left: 10px; right: 10px; max-width: 460px; margin: 0 auto; height: 54px; background: var(--surface); border: 1px solid var(--border); border-radius: 30px; display: flex; justify-content: space-around; align-items: center; z-index: 120; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+    .nav-btn { cursor: pointer; color: var(--text); font-size: 21px; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .nav-btn.active { background: var(--surface-2); }
+    .nav-red-dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; background: var(--danger); border-radius: 50%; }
+    .nav-profile-pic { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--text); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .grid-item { aspect-ratio: 1/1; background: var(--surface-2); position: relative; overflow: hidden; cursor: pointer; }
+    .grid-item img, .grid-item video { width: 100%; height: 100%; object-fit: cover; }
+    .video-badge-icon { position: absolute; top: 6px; right: 6px; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+
+    #view-reels { position: fixed; inset: 0; bottom: 68px; background: #000; z-index: 90; overflow-y: scroll; scroll-snap-type: y mandatory; max-width: 480px; margin: auto; }
+    .reel-item { height: 100%; width: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
+    .reel-item video { width: 100%; height: 100%; object-fit: cover; }
+    .reel-overlay { position: absolute; bottom: 20px; left: 16px; right: 70px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+    .reel-sidebar { position: absolute; right: 14px; bottom: 24px; display: flex; flex-direction: column; gap: 18px; align-items: center; color: #fff; font-size: 22px; }
+
+    /* Chat Room & Audio/Video Call Screen */
+    #chat-room { position: fixed; inset: 0; background: var(--bg); z-index: 250; display: flex; flex-direction: column; max-width: 480px; margin: auto; animation: slideInRight 0.25s var(--spring) both; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .msg-bubble { max-width: 75%; padding: 10px 14px; border-radius: 18px; font-size: 14px; word-break: break-word; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 0.12s ease; }
+    .msg-bubble:active { transform: scale(0.97); }
+    .msg-me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-them { align-self: flex-start; background: var(--surface-2); color: var(--text); border-bottom-left-radius: 4px; }
+    .msg-meta { font-size: 10px; opacity: 0.75; margin-top: 4px; text-align: right; }
+    .chat-input-bar { display: flex; align-items: center; gap: 8px; padding: 10px; border-top: 1px solid var(--border); background: var(--bg); }
+    .chat-input-bar input { margin: 0; border-radius: 20px; }
+
+    /* Live Audio/Video Call Overlay */
+    #call-screen {
+      position: fixed; inset: 0; background: linear-gradient(180deg, #0f172a 0%, #000 100%);
+      color: #fff; z-index: 560; max-width: 480px; margin: auto;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 40px 20px 36px; text-align: center;
+    }
+    #call-local-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.85;
+    }
+    .call-top-info { position: relative; z-index: 5; }
+    .call-avatar-big { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin: 0 auto 14px; box-shadow: 0 0 30px rgba(0,149,246,0.45); }
+    .call-controls-bar {
+      position: relative; z-index: 5; display: flex; justify-content: center; gap: 20px; align-items: center;
+    }
+    .call-ctrl-btn {
+      width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px); border: none; color: #fff; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .call-ctrl-btn.end-call { background: var(--danger); width: 64px; height: 64px; font-size: 23px; }
+    .call-ctrl-btn.active-toggle { background: #fff; color: #000; }
+
+    .shared-media-card { background: rgba(0, 0, 0, 0.25); border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); max-width: 215px; cursor: pointer; }
+    .shared-media-card img, .shared-media-card video { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .shared-media-footer { padding: 7px 10px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+
+    #media-lightbox { position: fixed; inset: 0; background: #000; color: #fff; z-index: 500; display: flex; flex-direction: column; justify-content: space-between; max-width: 480px; margin: auto; animation: pageFadeSlide 0.2s ease both; }
+    #media-lightbox img, #media-lightbox video { max-width: 100%; max-height: 66vh; object-fit: contain; margin: auto; }
+    .lightbox-bottom-bar { padding: 12px 16px 22px; background: #0b0b0b; border-top: 1px solid #222; }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 540; display: flex; align-items: flex-end; justify-content: center; }
+    .modal-box { background: var(--surface); border-top: 1px solid var(--border); border-radius: 20px 20px 0 0; width: 100%; max-width: 480px; padding: 16px 18px 26px; max-height: 85vh; overflow-y: auto; animation: bottomSheetUp 0.25s var(--spring) both; }
+    .sheet-handle { width: 38px; height: 4px; background: var(--border); border-radius: 4px; margin: 0 auto 14px; }
+
+    #story-viewer { position: fixed; inset: 0; background: #000; z-index: 450; display: flex; flex-direction: column; justify-content: space-between; max-width: 480px; margin: auto; }
+    .story-progress { height: 3px; background: rgba(255,255,255,0.3); margin: 10px; border-radius: 2px; overflow: hidden; }
+    .story-progress-fill { height: 100%; background: #fff; width: 0%; transition: width 6s linear; }
+    .story-bottom-bar { padding: 12px 14px 18px; display: flex; gap: 12px; align-items: center; background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%); z-index: 10; }
+    .story-action-btn { display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 21px; cursor: pointer; flex-shrink: 0; }
+    .story-action-btn span { font-size: 10.5px; font-weight: 600; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <div id="auth-screen">
+    <div class="brand-logo">InstaX</div>
+    <div class="safe-community-tag">Independent Social Community • Student Web App</div>
+    <div id="auth-msg" class="auth-msg"></div>
+    
+    <div id="auth-login-box">
+      <input type="email" id="login-email" placeholder="Email address (e.g. user@gmail.com)" />
+      <input type="password" id="login-pass" placeholder="Password" />
+      <button class="btn" id="login-btn" style="width:100%" onclick="loginEmail()">Log In</button>
+      <p style="text-align:right; font-size:12px; color:var(--primary); margin:12px 0 18px; cursor:pointer;" onclick="forgotPassword()">Forgot password?</p>
+      <div style="border-top:1px solid var(--border); padding-top:16px; text-align:center; font-size:13px;">
+        Don't have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(true)">Sign Up</span>
+      </div>
+    </div>
+
+    <div id="auth-register-box" class="hidden">
+      <input type="text" id="reg-name" placeholder="Full Name" />
+      <input type="text" id="reg-username" placeholder="Username (only small letters & numbers)" oninput="sanitizeUsernameInput(this); checkLiveUsernameAvailability(this.value);" />
+      <input type="email" id="reg-email" placeholder="Email address" />
+      <input type="password" id="reg-pass" placeholder="Password (min 6 chars)" />
+      <button class="btn" id="signup-btn" style="width:100%; margin-bottom:16px;" onclick="registerUser()">Create Account</button>
+      <div style="border-top:1px solid var(--border); padding-top:16px; text-align:center; font-size:13px;">
+        Already have an account? <span style="color:var(--primary); cursor:pointer; font-weight:600;" onclick="toggleAuthMode(false)">Log In</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME TOP HEADER -->
+  <header class="app-topbar" id="main-header">
+    <i class="fa-solid fa-plus" style="font-size:22px; cursor:pointer;" onclick="openCreatorStudio('POST')"></i>
+    <div class="logo">InstaX</div>
+    <i class="fa-regular fa-heart" style="font-size:22px; cursor:pointer; position:relative;" onclick="switchTab('notifications')">
+      <span id="notif-badge" class="badge-dot hidden">0</span>
+    </i>
+  </header>
+
+  <!-- 1. HOME FEED VIEW -->
+  <main id="view-home">
+    <div class="stories-bar" id="stories-bar"></div>
+    <div id="feed-container"></div>
+  </main>
+
+  <!-- 2. REELS VIEW -->
+  <main id="view-reels" class="hidden"></main>
+
+  <!-- 3. MESSAGES LIST VIEW -->
+  <main id="view-chats" class="hidden">
+    <div class="dm-header">
+      <i class="fa-solid fa-sliders" style="font-size:19px; cursor:pointer;" onclick="switchTab('notifications')"></i>
+      <div class="dm-username-title">
+        <span id="dm-top-username">username</span>
+        <i class="fa-solid fa-chevron-down" style="font-size:13px;"></i>
+        <span class="red-status-dot"></span>
+      </div>
+      <div class="flex items-center gap-3" style="font-size:20px;">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <i class="fa-regular fa-pen-to-square" style="cursor:pointer;" onclick="switchTab('explore')"></i>
+      </div>
+    </div>
+
+    <div class="dm-filters">
+      <div class="dm-pill active" id="dm-tab-all" onclick="filterDmTab('all')">All</div>
+      <div class="dm-pill" id="dm-tab-primary" onclick="filterDmTab('primary')">Primary <span id="dm-primary-count"></span></div>
+      <div class="dm-pill" id="dm-tab-requests" onclick="filterDmTab('requests')">Requests <span id="dm-req-count"></span></div>
+      <div class="dm-pill" id="dm-tab-general" onclick="filterDmTab('general')">General</div>
+    </div>
+
+    <div id="chat-list"></div>
+
+    <div class="dm-section-title">
+      <span>Accounts to follow</span>
+      <span style="color:var(--primary); font-size:13px; cursor:pointer;" onclick="switchTab('explore')">See all</span>
+    </div>
+    <div id="dm-suggested-users"></div>
+  </main>
+
+  <!-- 4. EXPLORE & SEARCH VIEW -->
+  <main id="view-explore" class="hidden" style="padding:12px;">
+    <input type="text" id="search-input" placeholder="Search users by username..." oninput="handleSearch(this.value)" />
+    <div id="search-results" style="margin-bottom:14px;"></div>
+    <h4 style="margin-bottom:8px; font-size:14px; color:var(--text-muted);">Trending Hashtags</h4>
+    <div id="trending-tags" class="flex gap-2" style="flex-wrap:wrap; margin-bottom:14px;"></div>
+    <h4 style="margin-bottom:8px; font-size:14px; color:var(--text-muted);">Explore Posts</h4>
+    <div class="grid-3" id="explore-grid"></div>
+  </main>
+
+  <!-- 5. NOTIFICATIONS VIEW -->
+  <main id="view-notifications" class="hidden" style="padding:14px;">
+    <h3 style="margin-bottom:12px;">Notifications</h3>
+    <div id="notifications-list"></div>
+  </main>
+
+  <!-- 6. PROFILE VIEW -->
+  <main id="view-profile" class="hidden">
+    <div class="prof-topbar">
+      <i class="fa-solid fa-plus" style="font-size:21px; cursor:pointer;" onclick="openCreatorStudio('POST')"></i>
+      <div id="prof-username-top" class="flex items-center" style="font-size:18px; font-weight:700;">username</div>
+      <i class="fa-solid fa-bars" style="font-size:21px; cursor:pointer;" onclick="openSettingsPage()"></i>
+    </div>
+
+    <div class="prof-top-section">
+      <div class="flex items-center">
+        <div class="prof-avatar-box">
+          <img id="prof-avatar" src="https://via.placeholder.com/150" />
+          <div id="prof-avatar-plus" class="prof-plus-badge" onclick="openCreatorStudio('STORY')">+</div>
+        </div>
+        <div class="prof-stats-row">
+          <div onclick="loadProfileGrid('posts')"><strong id="stat-posts">0</strong><span>posts</span></div>
+          <div onclick="openConnectionsPage('followers')"><strong id="stat-followers">0</strong><span>followers</span></div>
+          <div onclick="openConnectionsPage('following')"><strong id="stat-following">0</strong><span>following</span></div>
+        </div>
+      </div>
+
+      <div class="prof-bio-area">
+        <div id="prof-fullname" style="font-weight:700; display:flex; align-items:center; gap:6px;">Full Name</div>
+        <div id="prof-category-label" style="font-size:12.5px; color:var(--text-muted);"></div>
+        <p id="prof-bio" style="margin-top:3px; white-space:pre-line;"></p>
+        <div id="prof-link-display" style="margin-top:4px; font-size:13px; color:var(--primary); font-weight:600;"></div>
+      </div>
+
+      <div id="prof-banner-wrap">
+        <div class="banner-pill-btn" onclick="openEditProfilePage()"><i class="fa-solid fa-plus"></i> Add banners</div>
+      </div>
+
+      <div id="prof-action-buttons" class="prof-3-btns"></div>
+    </div>
+
+    <div class="highlights-row" id="prof-highlights"></div>
+
+    <div class="prof-tabs-bar">
+      <div class="prof-tab-item active" id="ptab-posts" onclick="loadProfileGrid('posts')" title="Photos"><i class="fa-solid fa-table-cells"></i></div>
+      <div class="prof-tab-item hidden" id="ptab-sub" onclick="loadProfileGrid('sub')" title="Creator Exclusive (10K+)"><i class="fa-solid fa-crown"></i></div>
+      <div class="prof-tab-item" id="ptab-reels" onclick="loadProfileGrid('reels')" title="Videos & Reels"><i class="fa-solid fa-clapperboard"></i></div>
+      <div class="prof-tab-item" id="ptab-tagged" onclick="loadProfileGrid('tagged')" title="Tagged"><i class="fa-regular fa-id-badge"></i></div>
+    </div>
+
+    <div id="profile-grid-container">
+      <div class="grid-3" id="profile-grid"></div>
+    </div>
+  </main>
+
+  <!-- CREATE HIGHLIGHT FULL-SCREEN PAGE -->
+  <div id="create-highlight-page" class="fullscreen-subpage hidden">
+    <div class="subpage-header">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-arrow-left" style="font-size:20px; cursor:pointer;" onclick="closeCreateHighlightPage()"></i>
+        <strong style="font-size:18px;">New Highlight</strong>
+      </div>
+      <span id="save-highlight-btn" style="color:var(--primary); font-weight:700; font-size:16px; cursor:pointer;" onclick="saveNewHighlight()">Done</span>
+    </div>
+
+    <div class="hl-cover-preview-wrap">
+      <div class="hl-cover-ring">
+        <img id="hl-live-cover-img" src="https://via.placeholder.com/150" />
+      </div>
+      <span id="hl-live-title-preview" style="font-size:13px; font-weight:600; margin-top:8px;">Highlights</span>
+      <label style="color:var(--primary); font-size:12.5px; font-weight:600; margin-top:6px; cursor:pointer;">
+        <i class="fa-regular fa-image"></i> Change Cover Thumbnail (Gallery)
+        <input type="file" id="hl-custom-thumb-input" accept="image/*" class="hidden" onchange="handleHighlightCustomThumb(this)" />
+      </label>
+    </div>
+
+    <div style="padding:0 16px 12px;">
+      <input type="text" id="highlight-title-input" placeholder="Highlight Name (e.g. Gaming, Travel)" oninput="document.getElementById('hl-live-title-preview').innerText = this.value.trim() || 'Highlights'" />
+      
+      <label class="btn btn-secondary" style="width:100%; display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
+        <i class="fa-solid fa-photo-film"></i> Upload Photo / Video from Gallery
+        <input type="file" id="hl-gallery-media-input" accept="image/*,video/*" class="hidden" onchange="handleHighlightGalleryUpload(this)" />
+      </label>
+
+      <p style="font-size:12.5px; color:var(--text-muted); font-weight:600;">Or select from your Stories & Posts:</p>
+    </div>
+
+    <div class="grid-3" id="highlight-story-picker"></div>
+  </div>
+
+  <!-- FOLLOWERS & FOLLOWING FULL-SCREEN PAGE -->
+  <div id="connections-page" class="fullscreen-subpage hidden">
+    <div class="subpage-header">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-arrow-left" style="font-size:20px; cursor:pointer;" onclick="closeConnectionsPage()"></i>
+        <strong id="conn-header-username" class="flex items-center" style="font-size:18px;">username</strong>
+      </div>
+    </div>
+
+    <div class="conn-tabs">
+      <div class="conn-tab active" id="ctab-followers" onclick="switchConnectionsTab('followers')">0 Followers</div>
+      <div class="conn-tab" id="ctab-following" onclick="switchConnectionsTab('following')">0 Following</div>
+    </div>
+
+    <div style="padding:12px 16px 4px;">
+      <input type="text" id="conn-search-input" placeholder="Search" style="background:var(--surface-2); border:none; border-radius:12px; padding:10px 14px;" oninput="filterConnectionsList(this.value)" />
+    </div>
+
+    <div id="connections-list-container"></div>
+  </div>
+
+  <!-- HOLD-TO-DELETE MESSAGE ACTION SHEET -->
+  <div id="msg-action-modal" class="modal hidden" onclick="if(event.target===this) closeModal('msg-action-modal')">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-bottom:14px;" id="msg-action-preview">Message Options</div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom:10px; justify-content:center;" onclick="replySelectedHeldMsg()">
+        <i class="fa-solid fa-reply"></i> Reply to Message
+      </button>
+      <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="deleteSelectedHeldMsg()">
+        <i class="fa-solid fa-trash"></i> Delete / Unsend Message
+      </button>
+    </div>
+  </div>
+
+  <!-- LIVE AUDIO & VIDEO CALL OVERLAY -->
+  <div id="call-screen" class="hidden">
+    <video id="call-local-video" class="hidden" autoplay playsinline muted></video>
+    <div class="call-top-info">
+      <img id="call-peer-img" class="call-avatar-big" src="https://via.placeholder.com/120" />
+      <h2 id="call-peer-title" style="font-size:22px; font-weight:700;">Username</h2>
+      <p id="call-status-text" style="font-size:14px; color:#38bdf8; margin-top:6px;">Calling...</p>
+    </div>
+    <div class="call-controls-bar">
+      <button class="call-ctrl-btn" id="call-mute-btn" onclick="toggleCallMute()" title="Mute"><i class="fa-solid fa-microphone"></i></button>
+      <button class="call-ctrl-btn hidden" id="call-flip-btn" onclick="flipCallCamera()" title="Flip Camera"><i class="fa-solid fa-camera-rotate"></i></button>
+      <button class="call-ctrl-btn end-call" onclick="endActiveCall()" title="End Call"><i class="fa-solid fa-phone-slash"></i></button>
+      <button class="call-ctrl-btn" id="call-speaker-btn" onclick="this.classList.toggle('active-toggle')" title="Speaker"><i class="fa-solid fa-volume-high"></i></button>
+    </div>
+  </div>
+
+  <!-- DIRECT SHARE TO FRIENDS SHEET -->
+  <div id="share-sheet-modal" class="modal hidden" onclick="if(event.target===this) closeModal('share-sheet-modal')">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3>Share to Friends</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('share-sheet-modal')" style="cursor:pointer;"></i>
+      </div>
+      <input type="text" id="share-user-search" placeholder="Search friends to send..." oninput="renderShareUsersList(this.value)" />
+      <div id="share-users-list" style="max-height:260px; overflow-y:auto; margin-bottom:12px;"></div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="copyExternalShareLink()">
+        <i class="fa-solid fa-link"></i> Copy Link
+      </button>
+    </div>
+  </div>
+
+  <!-- IN-APP INSTAGRAM CAMERA STUDIO -->
+  <div id="creator-studio-page" class="hidden">
+    <div class="creator-topbar">
+      <i class="fa-solid fa-xmark" style="font-size:24px; cursor:pointer;" onclick="closeCreatorStudio()"></i>
+      <div class="selected-music-chip" onclick="openMusicPicker()">
+        <i class="fa-solid fa-music" style="color:var(--primary);"></i>
+        <span id="selected-music-name">Add music</span>
+        <i id="clear-music-x" class="fa-solid fa-xmark hidden" onclick="event.stopPropagation(); clearSelectedMusic()"></i>
+      </div>
+      <span id="creator-next-btn" style="color:var(--primary); font-weight:700; font-size:16px; cursor:pointer;" onclick="publishFromCreator()">Share</span>
+    </div>
+
+    <div id="active-filter-toast" class="active-filter-toast">Filter: Normal</div>
+
+    <div class="cam-side-tools">
+      <div class="cam-side-btn" onclick="flipInAppCamera()" title="Flip Camera"><i class="fa-solid fa-camera-rotate"></i></div>
+      <div class="cam-side-btn" onclick="openMusicPicker()" title="Music"><i class="fa-solid fa-music"></i></div>
+      <div class="cam-side-btn hidden" id="retake-cam-btn" onclick="resetToLiveCamera()" title="Retake"><i class="fa-solid fa-rotate-left"></i></div>
+    </div>
+
+    <div id="rec-timer-pill" class="rec-timer-pill hidden">● REC 00:00</div>
+
+    <div class="creator-canvas">
+      <video id="live-cam-video" autoplay playsinline muted></video>
+      <img id="captured-preview-img" class="hidden" src="" />
+      <video id="captured-preview-video" class="hidden" loop playsinline controls></video>
+      <div class="filter-strip" id="filter-strip"></div>
+    </div>
+
+    <input type="file" id="creator-file-input" accept="image/*,video/*" class="hidden" onchange="handleGalleryFileSelect(this)" />
+
+    <div style="padding:8px 14px 0; background:#000;">
+      <input type="text" id="creator-caption-input" placeholder="Write caption... Tag @instax to go Viral!" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:4px;" />
+    </div>
+
+    <div class="creator-bottom-dock">
+      <div class="shutter-row">
+        <div class="cam-side-btn" onclick="document.getElementById('creator-file-input').click()" title="Gallery"><i class="fa-regular fa-images"></i></div>
+        <div class="shutter-outer" id="shutter-btn" onclick="handleShutterClick()"><div class="shutter-inner"></div></div>
+        <div class="cam-side-btn" onclick="flipInAppCamera()" title="Flip Camera"><i class="fa-solid fa-arrows-rotate"></i></div>
+      </div>
+
+      <div class="mode-switcher-pill">
+        <div class="mode-tab active" id="mode-POST" onclick="setCreatorMode('POST')">POST</div>
+        <div class="mode-tab" id="mode-STORY" onclick="setCreatorMode('STORY')">STORY</div>
+        <div class="mode-tab" id="mode-REEL" onclick="setCreatorMode('REEL')">REEL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC PICKER MODAL -->
+  <div id="music-modal" class="modal hidden" onclick="if(event.target===this) closeModal('music-modal')">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3><i class="fa-solid fa-music" style="color:var(--primary);"></i> Select & Play Music</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('music-modal')" style="cursor:pointer;"></i>
+      </div>
+      <label class="btn btn-secondary" style="width:100%; display:block; text-align:center; margin-bottom:12px; cursor:pointer;">
+        <i class="fa-solid fa-upload"></i> Upload Song from Phone (MP3)
+        <input type="file" accept="audio/*" class="hidden" onchange="uploadCustomSong(this)" />
+      </label>
+      <div id="music-tracks-list"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div id="settings-page" class="fullscreen-subpage hidden">
+    <div class="subpage-header">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-arrow-left" style="font-size:20px; cursor:pointer;" onclick="closeSettingsPage()"></i>
+        <strong style="font-size:18px;">Settings and activity</strong>
+      </div>
+    </div>
+    <div style="padding:12px 16px 4px;"><input type="text" placeholder="Search" style="background:var(--surface-2); border:none; border-radius:12px; padding:10px 14px;" /></div>
+    <div class="settings-group-label flex justify-between"><span>Your account</span><span style="font-weight:700; color:var(--text);">InstaX</span></div>
+    <div class="settings-row" onclick="closeSettingsPage(); openEditProfilePage();">
+      <div class="settings-row-left"><i class="fa-regular fa-circle-user"></i><div><strong>Accounts Center</strong><div style="font-size:12px; color:var(--text-muted);">Password, security, personal details</div></div></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="settings-group-label">How you use InstaX</div>
+    <div class="settings-row" onclick="toggleTheme()">
+      <div class="settings-row-left"><i class="fa-solid fa-circle-half-stroke"></i><span>Dark / Light Theme</span></div>
+      <div class="settings-row-right"><span>Switch</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="settings-row" onclick="closeSettingsPage(); switchTab('notifications');">
+      <div class="settings-row-left"><i class="fa-regular fa-bell"></i><span>Notifications</span></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="settings-row" onclick="closeSettingsPage(); openQRModal();">
+      <div class="settings-row-left"><i class="fa-solid fa-qrcode"></i><span>QR Code</span></div>
+      <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);"></i>
+    </div>
+    <div class="settings-group-label">Subscriptions & Verification</div>
+    <div class="settings-row" onclick="openModal('bluetick-modal')">
+      <div class="settings-row-left"><i class="fa-solid fa-circle-check" style="color:var(--primary);"></i><span>InstaX Verified (Blue Tick)</span></div>
+      <div class="settings-row-right"><span id="settings-ver-status">Not subscribed</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div class="settings-group-label">Who can see your content</div>
+    <div class="settings-row" onclick="closeSettingsPage(); openEditProfilePage();">
+      <div class="settings-row-left"><i class="fa-solid fa-lock"></i><span>Account privacy</span></div>
+      <div class="settings-row-right"><span id="settings-privacy-label">Public</span><i class="fa-solid fa-chevron-right"></i></div>
+    </div>
+    <div style="padding:20px 16px;"><button class="btn btn-danger" style="width:100%;" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket"></i> Log out</button></div>
+  </div>
+
+  <!-- EDIT PROFILE PAGE -->
+  <div id="edit-profile-page" class="fullscreen-subpage hidden">
+    <div class="subpage-header">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-arrow-left" style="font-size:20px; cursor:pointer;" onclick="closeEditProfilePage()"></i>
+        <strong style="font-size:18px;">Edit profile</strong>
+      </div>
+      <span id="save-prof-btn" style="color:var(--primary); font-weight:700; font-size:16px; cursor:pointer;" onclick="saveProfileChanges()">Done</span>
+    </div>
+
+    <div style="padding:18px 16px;">
+      <div class="flex items-center" style="justify-content:center; gap:16px; margin-bottom:10px;">
+        <img id="edit-avatar-preview" src="https://via.placeholder.com/150" style="width:82px; height:82px; border-radius:50%; object-fit:cover; border:1.5px solid var(--border);" />
+        <div style="width:82px; height:82px; border-radius:50%; background:var(--indigo); display:flex; align-items:center; justify-content:center; font-size:32px; color:#fff;"><i class="fa-solid fa-face-smile"></i></div>
+      </div>
+      <div style="text-align:center; margin-bottom:20px;">
+        <label style="color:var(--primary); font-weight:600; font-size:13.5px; cursor:pointer;">Edit picture or avatar<input type="file" id="edit-avatar-file" accept="image/*" class="hidden" onchange="previewEditAvatar(this)" /></label>
+      </div>
+
+      <div class="ig-field-box"><label>Name</label><input type="text" id="edit-fullname" placeholder="Full Name" /></div>
+      <div class="ig-field-box"><label>Username</label><input type="text" id="edit-username" placeholder="Username" oninput="sanitizeUsernameInput(this)" /></div>
+      <div class="ig-field-box"><label>Pronouns</label><input type="text" id="edit-pronouns" placeholder="e.g. he/him, she/her" /></div>
+      <div class="ig-field-box"><label>Bio</label><textarea id="edit-bio" rows="2" placeholder="Write your bio..."></textarea></div>
+
+      <div class="ig-edit-row" onclick="document.getElementById('edit-link-box').classList.toggle('hidden')"><span>Links</span><span style="color:var(--text-muted); font-size:14px;">Add link</span></div>
+      <div id="edit-link-box" class="ig-field-box hidden"><label>Website / Link</label><input type="text" id="edit-link" placeholder="https://..." /></div>
+
+      <div class="ig-edit-row" onclick="document.getElementById('edit-banner-box').classList.toggle('hidden')">
+        <div><div>Banners</div><div style="font-size:12px; color:var(--text-muted);">Add music, profiles and more.</div></div>
+        <span style="color:var(--text-muted); font-size:14px;">Add banners</span>
+      </div>
+      <div id="edit-banner-box" class="ig-field-box hidden"><label>Profile Banner Text</label><input type="text" id="edit-banner" placeholder="e.g. Gamer • Creator" /></div>
+
+      <div class="ig-field-box" style="margin-top:8px;">
+        <label>Gender</label>
+        <select id="edit-gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Custom">Custom</option>
+          <option value="">Prefer not to say</option>
+        </select>
+      </div>
+
+      <div class="ig-edit-row">
+        <div><div>AI-generated profile</div><div style="font-size:12px; color:var(--text-muted); max-width:260px;">Add this label if your profile features an AI-generated person.</div></div>
+        <input type="checkbox" id="edit-ai-label" style="width:20px; height:20px; margin:0;" />
+      </div>
+
+      <div class="ig-field-box" style="margin-top:8px;">
+        <label>Category</label>
+        <select id="edit-category">
+          <option value="Digital creator">Digital creator</option>
+          <option value="Gamer">Gamer</option>
+          <option value="Artist">Artist</option>
+          <option value="Public Figure">Public Figure</option>
+          <option value="">None</option>
+        </select>
+      </div>
+
+      <label class="flex items-center gap-2" style="font-size:14px; margin:14px 4px;"><input type="checkbox" id="edit-private" style="width:18px; height:18px; margin:0;" /> Private Account</label>
+    </div>
+  </div>
+
+  <!-- BLUE TICK REQUEST MODAL -->
+  <div id="bluetick-modal" class="modal hidden" onclick="if(event.target===this) closeModal('bluetick-modal')">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div class="flex justify-between items-center" style="margin-bottom:14px;">
+        <h3><i class="fa-solid fa-circle-check" style="color:var(--primary);"></i> Blue Tick Verification</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('bluetick-modal')" style="cursor:pointer;"></i>
+      </div>
+      <div id="verification-status-box" style="background:var(--surface-2); padding:10px; border-radius:10px; font-size:13px; margin-bottom:12px;"></div>
+      <div id="verification-form">
+        <input type="text" id="ver-fullname" placeholder="Legal Full Name" />
+        <select id="ver-category">
+          <option value="Creator">Content Creator / Influencer</option>
+          <option value="Public Figure">Public Figure</option>
+          <option value="Brand">Brand / Organization</option>
+        </select>
+        <input type="text" id="ver-link" placeholder="Reference / Portfolio Link" />
+        <button class="btn" style="width:100%;" onclick="submitVerificationRequest()">Request Blue Tick</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT ROOM OVERLAY (WITH AUDIO & VIDEO CALL BUTTONS + FIXED MEDIA UPLOAD) -->
+  <div id="chat-room" class="hidden">
+    <header class="app-topbar" style="border-bottom:1px solid var(--border);">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left" onclick="closeChatRoom()" style="font-size:19px; cursor:pointer; padding:4px;"></i>
+        <img id="chat-peer-avatar" class="avatar-sm" src="https://via.placeholder.com/40" />
+        <div>
+          <div id="chat-peer-name" class="flex items-center" style="font-weight:600; font-size:14px;">User</div>
+          <div id="chat-peer-status" style="font-size:11px; color:var(--text-muted);">Offline</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3" style="font-size:19px;">
+        <i class="fa-solid fa-phone" style="cursor:pointer; padding:6px;" onclick="startCall('audio')" title="Audio Call"></i>
+        <i class="fa-solid fa-video" style="cursor:pointer; padding:6px;" onclick="startCall('video')" title="Video Call"></i>
+      </div>
+    </header>
+    <div id="reply-preview" class="hidden" style="padding:6px 14px; background:var(--surface-2); font-size:12px; display:flex; justify-content:space-between;">
+      <span id="reply-text">Replying...</span>
+      <i class="fa-solid fa-xmark" onclick="cancelReply()"></i>
+    </div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <div id="typing-indicator" class="hidden" style="padding:2px 16px; font-size:11px; color:var(--primary);">Typing...</div>
+    <div id="chat-upload-status" class="hidden" style="padding:4px 16px; font-size:11.5px; color:var(--primary); font-weight:600;">Uploading media...</div>
+    <div class="chat-input-bar">
+      <div style="cursor:pointer; font-size:19px; padding:4px;" onclick="document.getElementById('chat-media-picker').click()">
+        <i class="fa-regular fa-image"></i>
+      </div>
+      <input type="file" id="chat-media-picker" accept="image/*,video/*" class="hidden" onchange="sendChatMedia(this)" />
+      <i class="fa-solid fa-microphone" id="voice-btn" style="cursor:pointer; font-size:18px; padding:4px;" onclick="toggleVoiceRecord()"></i>
+      <input type="text" id="chat-msg-input" placeholder="Message..." oninput="sendTypingSignal()" onkeypress="if(event.key==='Enter') sendTextMessage()" />
+      <button class="btn" style="padding:8px 14px; border-radius:20px;" onclick="sendTextMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN POST / PHOTO / VIDEO VIEWER -->
+  <div id="media-lightbox" class="hidden">
+    <div class="flex justify-between items-center" style="padding:14px 16px; color:#fff;">
+      <div class="flex items-center gap-2">
+        <img id="lb-avatar" class="avatar-sm" src="" />
+        <strong id="lb-username" style="font-size:14px;">Photo</strong>
+      </div>
+      <i class="fa-solid fa-xmark" style="font-size:24px; cursor:pointer;" onclick="closeMediaLightbox()"></i>
+    </div>
+    <img id="lightbox-img" src="" ondblclick="toggleLightboxLike()" />
+    <video id="lightbox-video" class="hidden" controls playsinline></video>
+    <div class="lightbox-bottom-bar">
+      <div class="flex justify-between items-center" style="margin-bottom:8px;">
+        <div class="flex items-center" style="gap:18px; font-size:22px;">
+          <div class="action-icon-btn" style="color:#fff;" onclick="toggleLightboxLike()">
+            <i id="lb-like-icon" class="fa-regular fa-heart"></i>
+            <span id="lb-like-count">0</span>
+          </div>
+          <div class="action-icon-btn" style="color:#fff;" onclick="openLightboxComments()">
+            <i class="fa-regular fa-comment"></i>
+          </div>
+          <div class="action-icon-btn" style="color:#fff;" onclick="shareLightboxPost()">
+            <i class="fa-regular fa-paper-plane"></i>
+          </div>
+        </div>
+        <div class="action-icon-btn" style="color:#fff;" onclick="toggleLightboxSave()">
+          <i id="lb-save-icon" class="fa-regular fa-bookmark"></i>
+        </div>
+      </div>
+      <p id="lb-caption" style="font-size:13px; color:#d4d4d8;"></p>
+    </div>
+  </div>
+
+  <!-- STORY VIEWER OVERLAY -->
+  <div id="story-viewer" class="hidden">
+    <div>
+      <div class="story-progress"><div class="story-progress-fill" id="story-bar-fill"></div></div>
+      <div class="flex justify-between items-center" style="padding:0 14px; color:#fff;">
+        <div class="flex items-center gap-2">
+          <img id="sv-avatar" class="avatar-sm" src="" />
+          <strong id="sv-username" class="flex items-center"></strong>
+        </div>
+        <i class="fa-solid fa-xmark" style="font-size:22px; cursor:pointer;" onclick="closeStoryViewer()"></i>
+      </div>
+    </div>
+    <div id="sv-media-container" style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;"></div>
+    <div class="story-bottom-bar">
+      <input type="text" id="story-reply-input" placeholder="Send message..." style="margin:0; flex:1; background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.3); border-radius:22px; padding:10px 14px;" onkeypress="if(event.key==='Enter') replyCurrentStory()" />
+      <div class="story-action-btn" onclick="likeCurrentStory()">
+        <i id="sv-like-icon" class="fa-regular fa-heart"></i>
+        <span id="sv-like-count">0</span>
+      </div>
+      <div class="story-action-btn" onclick="openStoryComments()">
+        <i class="fa-regular fa-comment"></i>
+        <span id="sv-comment-count">0</span>
+      </div>
+      <div class="story-action-btn" onclick="shareCurrentStory()">
+        <i class="fa-regular fa-paper-plane"></i>
+        <span>Share</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENTS MODAL -->
+  <div id="comments-modal" class="modal hidden" onclick="if(event.target===this) closeModal('comments-modal')">
+    <div class="modal-box">
+      <div class="sheet-handle"></div>
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3 id="comments-modal-heading">Comments</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('comments-modal')" style="cursor:pointer;"></i>
+      </div>
+      <div id="comments-list" style="max-height:280px; overflow-y:auto; margin-bottom:10px;"></div>
+      <div class="flex gap-2">
+        <input type="text" id="comment-input" placeholder="Add a comment..." style="margin:0;" onkeypress="if(event.key==='Enter') submitComment()" />
+        <button class="btn" onclick="submitComment()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR MODAL -->
+  <div id="qr-modal" class="modal hidden" onclick="if(event.target===this) closeModal('qr-modal')">
+    <div class="modal-box" style="text-align:center;">
+      <div class="sheet-handle"></div>
+      <div class="flex justify-between items-center" style="margin-bottom:12px;">
+        <h3>InstaX QR Code</h3>
+        <i class="fa-solid fa-xmark" onclick="closeModal('qr-modal')" style="cursor:pointer;"></i>
+      </div>
+      <img id="qr-image" src="" style="width:200px; height:200px; border-radius:12px; margin:10px auto;" />
+      <p id="qr-username" style="font-weight:700; margin-bottom:10px;"></p>
+      <button class="btn" onclick="shareProfileLink()">Share Profile Link</button>
+    </div>
+  </div>
+
+  <!-- FLOATING PILL BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <div class="nav-btn active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i></div>
+    <div class="nav-btn" id="nav-reels" onclick="switchTab('reels')"><i class="fa-solid fa-clapperboard"></i></div>
+    <div class="nav-btn" id="nav-chats" onclick="switchTab('chats')" title="Messages">
+      <i class="fa-solid fa-paper-plane"></i>
+      <span id="chat-red-dot" class="nav-red-dot hidden"></span>
+    </div>
+    <div class="nav-btn" id="nav-explore" onclick="switchTab('explore')"><i class="fa-solid fa-magnifying-glass"></i></div>
+    <div class="nav-btn" id="nav-profile" onclick="openMyProfile()">
+      <img id="nav-prof-thumb" class="nav-profile-pic" src="https://via.placeholder.com/40" />
+      <span class="nav-red-dot"></span>
+    </div>
+  </nav>
+
+  <!-- FIREBASE SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnfiYiBGyGOKc7Hxka65c8tOWrW-QVsjc",
+      authDomain: "instax-56bbc.firebaseapp.com",
+      databaseURL: "https://instax-56bbc-default-rtdb.firebaseio.com",
+      projectId: "instax-56bbc",
+      storageBucket: "instax-56bbc.firebasestorage.app",
+      messagingSenderId: "496654920578",
+      appId: "1:496654920578:web:0841489f49dde13b1f3d9b",
+      measurementId: "G-3GW54JVQ7P"
+    };
+
+    const CLOUDINARY_CLOUD_NAME = "rkpnmfga";
+    const CLOUDINARY_UPLOAD_PRESET = "instax_upload";
+    const ADMIN_OWNER_EMAIL = "asaayush48@gmail.com";
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const rtdb = firebase.database();
+
+    let currentUser = null;
+    let currentUserData = null;
+    let viewedProfileData = null;
+    let viewedProfileUid = null;
+    let activeCommentTarget = { id: null, collection: 'posts' };
+    let activeChatId = null;
+    let activeChatPeer = null;
+    let replyToMsg = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let currentStoryObj = null;
+    let usersCache = {};
+    let followingSet = new Set();
+    let allChatsCache = [];
+    let activeDmFilter = 'all';
+    let creatorMode = 'POST';
+    let selectedCreatorFile = null;
+    let selectedMusicObj = null;
+    let lightboxState = { postId: null, ownerUid: null, likesCount: 0, isLiked: false, isSaved: false, mediaUrl: '', mediaType: 'image', caption: '' };
+    let sharePayload = null;
+
+    // Highlight Creator State
+    let selectedHighlightItems = [];
+    let customHighlightCoverUrl = null;
+
+    // Hold-to-Delete Message State
+    let heldMessageObj = null;
+    let holdTimer = null;
+
+    // Active Call State
+    let activeCallStream = null;
+    let callTimerInterval = null;
+    let activeCallType = 'audio';
+    let callFacingMode = 'user';
+
+    // Connections Full-Screen Page State
+    let activeConnTab = 'followers';
+    let loadedConnUsers = [];
+
+    // Camera & Filters
+    let liveCamStream = null;
+    let camFacingMode = 'environment';
+    let reelRecorder = null;
+    let reelChunks = [];
+    let isRecordingReel = false;
+    let recTimerInterval = null;
+    let activeCssFilter = 'none';
+
+    const INSTA_FILTERS = [
+      { name: 'Normal', css: 'none', thumb: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160' },
+      { name: 'Paris Glow', css: 'brightness(1.09) contrast(1.06) saturate(1.28) sepia(0.14)', thumb: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=160' },
+      { name: 'Tokyo Neon', css: 'contrast(1.25) saturate(1.5) hue-rotate(-14deg)', thumb: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=160' },
+      { name: 'Golden Hour', css: 'sepia(0.32) saturate(1.55) brightness(1.06)', thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=160' },
+      { name: 'B&W Noir', css: 'grayscale(1) contrast(1.3)', thumb: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160' },
+      { name: 'Cyber Blue', css: 'saturate(1.35) hue-rotate(18deg) contrast(1.12)', thumb: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=160' },
+      { name: 'Retro Film', css: 'sepia(0.42) contrast(1.08) brightness(0.95)', thumb: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=160' },
+      { name: 'Sakura Pink', css: 'hue-rotate(-22deg) saturate(1.35) brightness(1.06)', thumb: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=160' },
+      { name: 'Emerald', css: 'hue-rotate(35deg) saturate(1.3) contrast(1.08)', thumb: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=160' },
+      { name: 'Vivid Pop', css: 'saturate(1.68) contrast(1.15)', thumb: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=160' },
+      { name: 'Dramatic', css: 'contrast(1.38) brightness(0.92) saturate(0.85)', thumb: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=160' },
+      { name: 'Warm Velvet', css: 'sepia(0.2) saturate(1.25) contrast(1.14)', thumb: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160' }
+    ];
+
+    const BUILTIN_MUSIC = [
+      { title: "Trending Phonk Beat", artist: "InstaX Studio", synthPreset: 0 },
+      { title: "Chill Lo-Fi Nights", artist: "Aayush Beats", synthPreset: 1 },
+      { title: "Romantic Piano Melody", artist: "InstaX Music", synthPreset: 2 },
+      { title: "Epic Gaming Trap", artist: "Bass Nation", synthPreset: 3 },
+      { title: "Desi Vibe Groove", artist: "Street Rhythm", synthPreset: 4 }
+    ];
+
+    let audioCtx = null;
+    let synthInterval = null;
+    let activeAudioEl = new Audio();
+    activeAudioEl.crossOrigin = "anonymous";
+
+    function stopAllMusicPlayback() {
+      activeAudioEl.pause();
+      if (synthInterval) { clearInterval(synthInterval); synthInterval = null; }
+    }
+
+    function playMusicTrack(trackObj) {
+      stopAllMusicPlayback();
+      if (!trackObj) return;
+      if (trackObj.isCustomFile && trackObj.url) {
+        activeAudioEl.src = trackObj.url;
+        activeAudioEl.loop = true;
+        activeAudioEl.play().catch(() => {});
+        return;
+      }
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const scales = [
+          [220, 261.63, 329.63, 392.00, 329.63, 261.63],
+          [261.63, 293.66, 329.63, 392.00, 440.00, 392.00],
+          [329.63, 392.00, 493.88, 523.25, 493.88, 392.00],
+          [146.83, 174.61, 220.00, 146.83, 261.63, 220.00],
+          [293.66, 329.63, 369.99, 440.00, 369.99, 329.63]
+        ];
+        const notes = scales[(trackObj.synthPreset || 0) % scales.length];
+        let step = 0;
+        const triggerNote = () => {
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = trackObj.synthPreset === 3 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+          step++;
+        };
+        triggerNote();
+        synthInterval = setInterval(triggerNote, 360);
+      } catch (e) {}
+    }
+
+    const SAMPLE_GRID_PHOTOS = [
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500",
+      "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=500",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500",
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500",
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"
+    ];
+
+    const BLUE_TICK_HTML = `
+      <span class="verified-badge" title="Verified">
+        <svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>
+      </span>
+    `;
+
+    // Helper for Admin-granted Colorful Name
+    function renderStyledName(u, field = 'username') {
+      const text = u?.[field] || 'user';
+      const cls = u?.nameColor ? `cname-${u.nameColor}` : '';
+      return `<span class="${cls}">${text}</span>`;
+    }
+
+    function formatInstaCount(num) {
+      num = num || 0;
+      if (num >= 1000000) return (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+      if (num >= 10000) return (num / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+      return num.toLocaleString();
+    }
+
+    function sanitizeUsernameInput(el) { el.value = el.value.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    function showAuthMessage(text, isError = true) {
+      const box = document.getElementById('auth-msg');
+      box.style.color = isError ? '#ed4956' : '#10b981';
+      box.innerText = text;
+    }
+
+    let liveUnameTimer = null;
+    function checkLiveUsernameAvailability(val) {
+      clearTimeout(liveUnameTimer);
+      val = (val || '').trim().toLowerCase();
+      if (val.length < 3) { showAuthMessage(''); return; }
+      liveUnameTimer = setTimeout(async () => {
+        const res = await validateUsernameAvailable(val, '');
+        if (!res.ok) showAuthMessage(res.msg, true);
+        else showAuthMessage('Username available ✓', false);
+      }, 350);
+    }
+
+    async function validateUsernameAvailable(username, email, currentUid = null) {
+      if (!username || username.length < 3) {
+        return { ok: false, msg: 'Username must be at least 3 characters (a-z, 0-9).' };
+      }
+      if ((username === 'instax' || username.includes('instax')) && (email || '').toLowerCase() !== ADMIN_OWNER_EMAIL) {
+        return { ok: false, msg: 'The username is already use' };
+      }
+      const unameDoc = await db.collection('usernames').doc(username).get();
+      if (unameDoc.exists && unameDoc.data().uid !== currentUid) {
+        return { ok: false, msg: 'The username is already use' };
+      }
+      const usersSnap = await db.collection('users').where('username', '==', username).get();
+      for (const d of usersSnap.docs) {
+        if (d.id !== currentUid) {
+          return { ok: false, msg: 'The username is already use' };
+        }
+      }
+      return { ok: true };
+    }
+
+    async function uploadToCloudinary(file) {
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "Cloudinary upload failed");
+      return data.secure_url;
+    }
+
+    async function getUserProfile(uid) {
+      if (usersCache[uid]) return usersCache[uid];
+      const doc = await db.collection('users').doc(uid).get();
+      if (doc.exists) {
+        usersCache[uid] = doc.data();
+        return usersCache[uid];
+      }
+      return { uid, username: 'user', fullName: 'InstaX User', avatar: 'https://via.placeholder.com/100', isVerified: false };
+    }
+
+    function renderBadge(isVerified) { return isVerified ? BLUE_TICK_HTML : ''; }
+
+    function toggleAuthMode(isReg) {
+      showAuthMessage('');
+      document.getElementById('auth-login-box').classList.toggle('hidden', isReg);
+      document.getElementById('auth-register-box').classList.toggle('hidden', !isReg);
+    }
+
+    async function registerUser() {
+      const fullName = document.getElementById('reg-name').value.trim();
+      const usernameInput = document.getElementById('reg-username');
+      sanitizeUsernameInput(usernameInput);
+      const username = usernameInput.value;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const pass = document.getElementById('reg-pass').value;
+
+      if (!fullName || !username || !email || pass.length < 6) return showAuthMessage('Fill all fields properly.');
+      const btn = document.getElementById('signup-btn');
+      btn.disabled = true; btn.innerText = 'Checking Username...';
+
+      try {
+        const check = await validateUsernameAvailable(username, email);
+        if (!check.ok) {
+          showAuthMessage(check.msg, true);
+          btn.disabled = false;
+          btn.innerText = 'Create Account';
+          return;
+        }
+
+        btn.innerText = 'Creating Account...';
+        const cred = await auth.createUserWithEmailAndPassword(email, pass);
+        const uid = cred.user.uid;
+        const batch = db.batch();
+        batch.set(db.collection('usernames').doc(username), { uid });
+        batch.set(db.collection('users').doc(uid), {
+          uid, fullName, username, email, gender: 'Male', pronouns: '', link: '', bannerText: '', category: 'Digital creator',
+          bio: 'Every Chapter of Life Has its Own Beauty.',
+          avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName)}&background=0095f6&color=fff`,
+          isVerified: false, isPrivate: false, followersCount: 0, followingCount: 0, postsCount: 0, savedPosts: [], highlights: [],
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await batch.commit();
+      } catch (e) { showAuthMessage(e.message); }
+      finally { btn.disabled = false; btn.innerText = 'Create Account'; }
+    }
+
+    async function loginEmail() {
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const pass = document.getElementById('login-pass').value;
+      if (!email || !pass) return showAuthMessage('Enter Email and Password.');
+      try { await auth.signInWithEmailAndPassword(email, pass); }
+      catch (e) { showAuthMessage('Invalid Email or Password.'); }
+    }
+
+    function forgotPassword() {
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) return showAuthMessage('Enter Email first.');
+      auth.sendPasswordResetEmail(email).then(() => showAuthMessage('Reset link sent!', false)).catch(e => showAuthMessage(e.message));
+    }
+
+    function logoutUser() {
+      closeSettingsPage();
+      if (currentUser) rtdb.ref(`presence/${currentUser.uid}`).set({ online: false, lastSeen: Date.now() });
+      auth.signOut();
+    }
+
+    auth.onAuthStateChanged(async user => {
+      if (user) {
+        currentUser = user;
+        document.getElementById('auth-screen').classList.add('hidden');
+        const userRef = db.collection('users').doc(user.uid);
+        const snap = await userRef.get();
+        if (!snap.exists) {
+          const defaultUname = user.email.toLowerCase() === ADMIN_OWNER_EMAIL ? 'instax' : user.email.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g, '') + Math.floor(10 + Math.random() * 89);
+          await db.collection('usernames').doc(defaultUname).set({ uid: user.uid });
+          await userRef.set({
+            uid: user.uid, fullName: user.email.toLowerCase() === ADMIN_OWNER_EMAIL ? 'InstaX Official' : 'InstaX User',
+            username: defaultUname, email: user.email, gender: 'Male', category: 'Digital creator',
+            bio: 'Every Chapter of Life Has its Own Beauty.',
+            avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(defaultUname)}&background=0095f6&color=fff`,
+            isVerified: user.email.toLowerCase() === ADMIN_OWNER_EMAIL, isPrivate: false, followersCount: 0, followingCount: 0, postsCount: 0, savedPosts: [], highlights: [],
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+
+        db.collection('followers').where('followerId', '==', user.uid).onSnapshot(fSnap => {
+          followingSet = new Set(fSnap.docs.map(d => d.data().followingId));
+          renderFilteredChatList();
+        });
+
+        userRef.onSnapshot(doc => {
+          if (doc.exists) {
+            currentUserData = doc.data();
+            if (currentUserData.isBanned) {
+              alert('Your account has been suspended by Admin.');
+              logoutUser();
+              return;
+            }
+            usersCache[user.uid] = currentUserData;
+            document.getElementById('nav-prof-thumb').src = currentUserData.avatar;
+            document.getElementById('dm-top-username').innerHTML = renderStyledName(currentUserData, 'username');
+            updateVerificationUI();
+          }
+        });
+
+        const presRef = rtdb.ref(`presence/${user.uid}`);
+        presRef.set({ online: true, lastSeen: Date.now() });
+        presRef.onDisconnect().set({ online: false, lastSeen: Date.now() });
+
+        initAppStreams();
+      } else {
+        currentUser = null;
+        document.getElementById('auth-screen').classList.remove('hidden');
+      }
+    });
+
+    function initAppStreams() {
+      listenStories();
+      listenFeed();
+      listenReels();
+      listenNotifications();
+      listenChatList();
+      loadSuggestedUsers();
+    }
+
+    // ==========================================
+    // 1. HIGHLIGHTS CREATOR (GALLERY + THUMBNAIL)
+    // ==========================================
+    function renderProfileHighlights(u, isMe) {
+      const row = document.getElementById('prof-highlights');
+      const highlights = u.highlights || [];
+      let html = '';
+
+      highlights.forEach((h, idx) => {
+        html += `
+          <div class="highlight-item" onclick="openHighlightStory(${idx})">
+            <div class="highlight-circle">
+              <img src="${h.coverUrl}" />
+            </div>
+            <span style="font-size:11.5px; margin-top:5px; max-width:66px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${h.title}</span>
+          </div>
+        `;
+      });
+
+      if (isMe) {
+        html += `
+          <div class="highlight-item" onclick="openCreateHighlightPage()">
+            <div class="highlight-circle"><i class="fa-solid fa-plus"></i></div>
+            <span style="font-size:11.5px; margin-top:5px;">New</span>
+          </div>
+        `;
+      }
+
+      row.innerHTML = html;
+      row.classList.toggle('hidden', !isMe && highlights.length === 0);
+    }
+
+    async function openCreateHighlightPage() {
+      selectedHighlightItems = [];
+      customHighlightCoverUrl = null;
+      document.getElementById('highlight-title-input').value = '';
+      document.getElementById('hl-live-title-preview').innerText = 'Highlights';
+      document.getElementById('hl-live-cover-img').src = currentUserData?.avatar || 'https://via.placeholder.com/150';
+      document.getElementById('create-highlight-page').classList.remove('hidden');
+
+      const picker = document.getElementById('highlight-story-picker');
+      picker.innerHTML = '<p style="grid-column:1/-1; font-size:12.5px; color:var(--text-muted); padding:20px; text-align:center;">Loading your stories & photos...</p>';
+
+      const items = [];
+      const storiesSnap = await db.collection('stories').where('uid', '==', currentUser.uid).get();
+      storiesSnap.forEach(d => items.push({ url: d.data().mediaUrl, type: d.data().mediaType || 'image' }));
+
+      const postsSnap = await db.collection('posts').where('uid', '==', currentUser.uid).limit(15).get();
+      postsSnap.forEach(d => {
+        const p = d.data();
+        if (!p.isDeleted) items.push({ url: p.mediaUrl, type: p.mediaType || 'image' });
+      });
+
+      if (items.length === 0) {
+        picker.innerHTML = '<p style="grid-column:1/-1; font-size:13px; color:var(--text-muted); padding:20px; text-align:center;">Upar "Upload Photo / Video from Gallery" dabakar seedha gallery se Highlight banayein!</p>';
+        return;
+      }
+
+      selectedHighlightItems = [items[0]];
+      if (items[0].type !== 'video') {
+        document.getElementById('hl-live-cover-img').src = items[0].url;
+      }
+
+      picker.innerHTML = items.map((it, i) => `
+        <div class="hl-picker-item ${i === 0 ? 'selected' : ''}" onclick="toggleHighlightItem(this, '${it.url}', '${it.type}')">
+          ${it.type === 'video' ? `<video src="${it.url}" muted></video><i class="fa-solid fa-play video-badge-icon" style="left:6px; right:auto;"></i>` : `<img src="${it.url}" />`}
+          <div class="hl-check-circle"><i class="fa-solid fa-check"></i></div>
+        </div>
+      `).join('');
+    }
+
+    function closeCreateHighlightPage() { document.getElementById('create-highlight-page').classList.add('hidden'); }
+
+    async function handleHighlightCustomThumb(input) {
+      const file = input.files[0];
+      if (!file) return;
+      document.getElementById('hl-live-cover-img').src = URL.createObjectURL(file);
+      try {
+        customHighlightCoverUrl = await uploadToCloudinary(file);
+        document.getElementById('hl-live-cover-img').src = customHighlightCoverUrl;
+      } catch (e) { alert('Thumbnail upload failed: ' + e.message); }
+    }
+
+    async function handleHighlightGalleryUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const btn = document.getElementById('save-highlight-btn');
+      btn.innerText = 'Uploading...'; btn.style.pointerEvents = 'none';
+      try {
+        const url = await uploadToCloudinary(file);
+        const type = file.type.startsWith('video') ? 'video' : 'image';
+        selectedHighlightItems.unshift({ url, type });
+
+        if (!customHighlightCoverUrl && type === 'image') {
+          document.getElementById('hl-live-cover-img').src = url;
+        }
+
+        const picker = document.getElementById('highlight-story-picker');
+        if (picker.querySelector('p')) picker.innerHTML = '';
+        const newEl = document.createElement('div');
+        newEl.className = 'hl-picker-item selected';
+        newEl.innerHTML = `${type === 'video' ? `<video src="${url}" muted></video><i class="fa-solid fa-play video-badge-icon" style="left:6px; right:auto;"></i>` : `<img src="${url}" />`}<div class="hl-check-circle"><i class="fa-solid fa-check"></i></div>`;
+        newEl.onclick = () => toggleHighlightItem(newEl, url, type);
+        picker.prepend(newEl);
+      } catch (e) { alert('Gallery upload failed: ' + e.message); }
+      finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
+    }
+
+    function toggleHighlightItem(el, url, type) {
+      const idx = selectedHighlightItems.findIndex(x => x.url === url);
+      if (idx > -1) { selectedHighlightItems.splice(idx, 1); el.classList.remove('selected'); }
+      else { selectedHighlightItems.push({ url, type }); el.classList.add('selected'); }
+      if (!customHighlightCoverUrl && selectedHighlightItems.length > 0 && selectedHighlightItems[0].type !== 'video') {
+        document.getElementById('hl-live-cover-img').src = selectedHighlightItems[0].url;
+      }
+    }
+
+    async function saveNewHighlight() {
+      const title = document.getElementById('highlight-title-input').value.trim() || 'Highlights';
+      if (selectedHighlightItems.length === 0) return alert('Kam se kam ek Photo ya Video select/upload karein!');
+
+      const btn = document.getElementById('save-highlight-btn');
+      btn.innerText = 'Saving...'; btn.style.pointerEvents = 'none';
+
+      try {
+        const firstItem = selectedHighlightItems[0];
+        const coverUrl = customHighlightCoverUrl || (firstItem.type === 'image' ? firstItem.url : currentUserData.avatar);
+
+        const newHighlight = {
+          title, coverUrl, mediaUrl: firstItem.url, mediaType: firstItem.type,
+          items: selectedHighlightItems, createdAt: Date.now()
+        };
+        await db.collection('users').doc(currentUser.uid).update({
+          highlights: firebase.firestore.FieldValue.arrayUnion(newHighlight)
+        });
+        closeCreateHighlightPage();
+        viewUserProfile(currentUser.uid);
+      } catch (e) { alert(e.message); }
+      finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
+    }
+
+    function openHighlightStory(idx) {
+      const h = (viewedProfileData?.highlights || [])[idx];
+      if (!h) return;
+      openStoryViewer({
+        id: `hl_${viewedProfileData.uid}_${idx}`, uid: viewedProfileData.uid,
+        mediaUrl: h.mediaUrl || h.coverUrl, mediaType: h.mediaType || 'image',
+        caption: h.title, likes: [], commentsCount: 0
+      }, viewedProfileData);
+    }
+
+    // ==========================================
+    // 2. FULL-SCREEN FOLLOWERS & FOLLOWING PAGE
+    // ==========================================
+    function openConnectionsPage(initialTab = 'followers') {
+      if (!viewedProfileData) return;
+      document.getElementById('conn-header-username').innerHTML = `${renderStyledName(viewedProfileData, 'username')} ${renderBadge(viewedProfileData.isVerified)}`;
+      document.getElementById('conn-search-input').value = '';
+      document.getElementById('connections-page').classList.remove('hidden');
+      switchConnectionsTab(initialTab);
+    }
+
+    function closeConnectionsPage() { document.getElementById('connections-page').classList.add('hidden'); }
+
+    async function switchConnectionsTab(tab) {
+      activeConnTab = tab;
+      document.getElementById('ctab-followers').innerText = `${formatInstaCount(viewedProfileData?.followersCount || 0)} Followers`;
+      document.getElementById('ctab-following').innerText = `${formatInstaCount(viewedProfileData?.followingCount || 0)} Following`;
+      document.getElementById('ctab-followers').classList.toggle('active', tab === 'followers');
+      document.getElementById('ctab-following').classList.toggle('active', tab === 'following');
+
+      const box = document.getElementById('connections-list-container');
+      box.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">Loading...</p>';
+      loadedConnUsers = [];
+      window._boostedMap = window._boostedMap || {};
+
+      if (tab === 'followers') {
+        const boosted = viewedProfileData.boostedFollowersSample || [];
+        for (const b of boosted) { window._boostedMap[b.uid] = b; loadedConnUsers.push({ ...b, isBoosted: true }); }
+        if (!viewedProfileData.isBoostedAccount) {
+          const snap = await db.collection('followers').where('followingId', '==', viewedProfileData.uid).limit(35).get();
+          for (const doc of snap.docs) {
+            const u = await getUserProfile(doc.data().followerId);
+            loadedConnUsers.push({ ...u, isBoosted: false });
+          }
+        }
+      } else {
+        if (viewedProfileData.isBoostedAccount) {
+          const sample = (currentUserData?.boostedFollowersSample || []).slice(0, 8);
+          for (const b of sample) { window._boostedMap[b.uid] = b; loadedConnUsers.push({ ...b, isBoosted: true }); }
+        } else {
+          const snap = await db.collection('followers').where('followerId', '==', viewedProfileData.uid).limit(40).get();
+          for (const doc of snap.docs) {
+            const data = doc.data();
+            if (data.isBoosted && data.targetSnapshot) {
+              const b = data.targetSnapshot;
+              window._boostedMap[b.uid] = b;
+              loadedConnUsers.push({ ...b, isBoosted: true });
+            } else {
+              const u = await getUserProfile(data.followingId);
+              loadedConnUsers.push({ ...u, isBoosted: false });
+            }
+          }
+        }
+      }
+
+      renderConnectionsRows(loadedConnUsers);
+    }
+
+    function filterConnectionsList(q) {
+      q = (q || '').trim().toLowerCase();
+      const filtered = q
+        ? loadedConnUsers.filter(u => (u.username || '').toLowerCase().includes(q) || (u.fullName || '').toLowerCase().includes(q))
+        : loadedConnUsers;
+      renderConnectionsRows(filtered);
+    }
+
+    function renderConnectionsRows(list) {
+      const box = document.getElementById('connections-list-container');
+      if (list.length === 0) {
+        box.innerHTML = `<p style="font-size:13.5px; color:var(--text-muted); text-align:center; padding:32px 16px;">No ${activeConnTab} found.</p>`;
+        return;
+      }
+
+      const isMyProfile = viewedProfileData?.uid === currentUser.uid;
+
+      box.innerHTML = list.map(u => {
+        if (u.uid === currentUser.uid) return '';
+        const isFollowing = followingSet.has(u.uid);
+        const clickOpenProfile = u.isBoosted
+          ? `closeConnectionsPage(); viewUserProfile('${u.uid}', window._boostedMap['${u.uid}'])`
+          : `closeConnectionsPage(); viewUserProfile('${u.uid}')`;
+
+        const actionButtonHtml = activeConnTab === 'following'
+          ? `<button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowFromConnections('${u.uid}', ${!!u.isBoosted}, this)">${isFollowing ? 'Following' : 'Follow'}</button>`
+          : `
+            <div class="flex items-center gap-2">
+              <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowFromConnections('${u.uid}', ${!!u.isBoosted}, this)">${isFollowing ? 'Following' : 'Follow'}</button>
+              ${isMyProfile && !u.isBoosted ? `<button class="btn btn-secondary btn-sm" onclick="removeFollowerUser('${u.uid}', this)">Remove</button>` : ''}
+            </div>
+          `;
+
+        return `
+          <div class="conn-user-row">
+            <div class="conn-user-info" onclick="${clickOpenProfile}">
+              <img src="${u.avatar}" />
+              <div style="min-width:0;">
+                <div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div>
+                <div style="font-size:12.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.fullName}</div>
+              </div>
+            </div>
+            ${actionButtonHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFollowFromConnections(targetUid, isBoosted, btnEl) {
+      if (isBoosted && window._boostedMap?.[targetUid]) usersCache[targetUid] = window._boostedMap[targetUid];
+      toggleFollowInstant(targetUid, isBoosted, btnEl);
+      if (viewedProfileData?.uid === currentUser.uid) {
+        document.getElementById('ctab-following').innerText = `${formatInstaCount(currentUserData?.followingCount || 0)} Following`;
+      }
+    }
+
+    async function removeFollowerUser(followerUid, btnEl) {
+      const row = btnEl.closest('.conn-user-row');
+      if (row) row.remove();
+      await db.collection('followers').doc(`${currentUser.uid}_${followerUid}`).delete().catch(() => {});
+      await db.collection('users').doc(currentUser.uid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
+      await db.collection('users').doc(followerUid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
+    }
+
+    // ==========================================
+    // 3. DIRECT SHARE SHEET TO FRIENDS
+    // ==========================================
+    async function openShareSheet(payload) {
+      sharePayload = payload;
+      document.getElementById('share-user-search').value = '';
+      openModal('share-sheet-modal');
+      renderShareUsersList('');
+    }
+
+    async function renderShareUsersList(query) {
+      const box = document.getElementById('share-users-list');
+      box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); padding:10px;">Loading friends...</p>';
+
+      const snap = await db.collection('users').limit(25).get();
+      const q = (query || '').trim().toLowerCase();
+      let html = '';
+
+      snap.forEach(doc => {
+        const u = doc.data();
+        if (u.uid === currentUser.uid) return;
+        if (q && !(u.username || '').toLowerCase().includes(q) && !(u.fullName || '').toLowerCase().includes(q)) return;
+
+        html += `
+          <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border);">
+            <div class="flex items-center gap-2">
+              <img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
+              <div>
+                <div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
+              </div>
+            </div>
+            <button class="btn btn-sm" onclick="sendSharedMediaToFriend('${u.uid}', this)">Send</button>
+          </div>
+        `;
+      });
+
+      box.innerHTML = html || '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No friends found.</p>';
+    }
+
+    async function sendSharedMediaToFriend(peerUid, btnEl) {
+      if (!sharePayload || !currentUser) return;
+      btnEl.disabled = true; btnEl.innerText = 'Sent ✓'; btnEl.classList.add('btn-secondary');
+
+      const chatId = [currentUser.uid, peerUid].sort().join('_');
+      const chatRef = db.collection('chats').doc(chatId);
+      const doc = await chatRef.get();
+      if (!doc.exists) {
+        await chatRef.set({
+          participants: [currentUser.uid, peerUid],
+          lastMessage: `Shared a ${sharePayload.type}`,
+          acceptedRequest: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+
+      await db.collection('chats').doc(chatId).collection('messages').add({
+        senderId: currentUser.uid, sharedCard: sharePayload, text: `Shared a ${sharePayload.type}`,
+        seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      await db.collection('chats').doc(chatId).update({
+        lastMessage: `Shared a ${sharePayload.type}`,
+        lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    function copyExternalShareLink() {
+      const url = `${window.location.origin}?shared=${sharePayload?.id || 'instax'}`;
+      if (navigator.share) navigator.share({ title: 'InstaX', url });
+      else { navigator.clipboard.writeText(url); alert('Link copied!'); }
+      closeModal('share-sheet-modal');
+    }
+
+    // ==========================================
+    // 4. STORIES WITH LIKE, COMMENTS & SHARE
+    // ==========================================
+    function listenStories() {
+      const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+      db.collection('stories').where('timestamp', '>', cutoff).orderBy('timestamp', 'desc').onSnapshot(async snap => {
+        const bar = document.getElementById('stories-bar');
+        bar.innerHTML = `<div class="story-item" onclick="openCreatorStudio('STORY')"><div class="story-ring seen"><img src="${currentUserData?.avatar || 'https://via.placeholder.com/100'}" /><div class="add-story-icon">+</div></div><span class="story-name">Your story</span></div>`;
+        for (const doc of snap.docs) {
+          const st = { id: doc.id, ...doc.data() };
+          const u = await getUserProfile(st.uid);
+          const seen = (st.views || []).includes(currentUser.uid);
+          const div = document.createElement('div');
+          div.className = 'story-item';
+          div.innerHTML = `<div class="story-ring ${seen ? 'seen' : ''}"><img src="${u.avatar}" /></div><span class="story-name">${renderStyledName(u, 'username')}</span>`;
+          div.onclick = () => openStoryViewer(st, u);
+          bar.appendChild(div);
+        }
+      });
+    }
+
+    function openStoryViewer(story, user) {
+      currentStoryObj = story;
+      document.getElementById('story-viewer').classList.remove('hidden');
+      document.getElementById('sv-avatar').src = user.avatar;
+      document.getElementById('sv-username').innerHTML = `${renderStyledName(user, 'username')} ${renderBadge(user.isVerified)}`;
+
+      const isLiked = (story.likes || []).includes(currentUser.uid);
+      const likeIcon = document.getElementById('sv-like-icon');
+      likeIcon.className = isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      likeIcon.style.color = isLiked ? 'var(--danger)' : '#fff';
+      document.getElementById('sv-like-count').innerText = (story.likes || []).length;
+      document.getElementById('sv-comment-count').innerText = story.commentsCount || 0;
+
+      const mediaBox = document.getElementById('sv-media-container');
+      const fCss = story.filterCss || 'none';
+      const musicHtml = story.music ? `<div style="position:absolute; top:14px; background:rgba(0,0,0,0.65); color:#fff; padding:5px 12px; border-radius:16px; font-size:12px; z-index:5;"><i class="fa-solid fa-music"></i> ${story.music.title}</div>` : '';
+      const capHtml = story.caption ? `<div style="position:absolute; bottom:18px; background:rgba(0,0,0,0.65); color:#fff; padding:8px 14px; border-radius:10px; font-size:14px; z-index:5;">${story.caption}</div>` : '';
+      mediaBox.innerHTML = musicHtml + (story.mediaType === 'video' ? `<video src="${story.mediaUrl}" autoplay loop playsinline style="width:100%; max-height:78vh; filter:${fCss};"></video>` : `<img src="${story.mediaUrl}" style="width:100%; max-height:78vh; object-fit:contain; filter:${fCss};" />`) + capHtml;
+
+      if (story.music) playMusicTrack(story.music);
+      if (!story.id.startsWith('hl_')) {
+        db.collection('stories').doc(story.id).update({ views: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {});
+      }
+      const fill = document.getElementById('story-bar-fill');
+      fill.style.width = '0%';
+      setTimeout(() => fill.style.width = '100%', 50);
+    }
+
+    function closeStoryViewer() {
+      stopAllMusicPlayback();
+      document.getElementById('story-viewer').classList.add('hidden');
+      document.getElementById('sv-media-container').innerHTML = '';
+    }
+
+    async function likeCurrentStory() {
+      if (!currentStoryObj) return;
+      const likes = currentStoryObj.likes || [];
+      const already = likes.includes(currentUser.uid);
+
+      if (already) currentStoryObj.likes = likes.filter(id => id !== currentUser.uid);
+      else currentStoryObj.likes = [...likes, currentUser.uid];
+
+      const isLikedNow = !already;
+      const likeIcon = document.getElementById('sv-like-icon');
+      likeIcon.className = isLikedNow ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+      likeIcon.style.color = isLikedNow ? 'var(--danger)' : '#fff';
+      document.getElementById('sv-like-count').innerText = currentStoryObj.likes.length;
+
+      if (!currentStoryObj.id.startsWith('hl_')) {
+        const ref = db.collection('stories').doc(currentStoryObj.id);
+        if (isLikedNow) {
+          await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {});
+          sendNotification(currentStoryObj.uid, 'story_like', 'liked your story.');
+        } else {
+          await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) }).catch(() => {});
+        }
+      }
+    }
+
+    function openStoryComments() { if (currentStoryObj) openCommentsModal(currentStoryObj.id, 'stories'); }
+    function shareCurrentStory() {
+      if (!currentStoryObj) return;
+      openShareSheet({ id: currentStoryObj.id, type: 'story', mediaUrl: currentStoryObj.mediaUrl, mediaType: currentStoryObj.mediaType || 'image', caption: currentStoryObj.caption || 'Story' });
+    }
+    async function replyCurrentStory() {
+      const txt = document.getElementById('story-reply-input').value.trim();
+      if (!txt || !currentStoryObj) return;
+      await startChatWith(currentStoryObj.uid, `Replied to story: ${txt}`);
+      document.getElementById('story-reply-input').value = '';
+      closeStoryViewer();
+    }
+
+    // ==========================================
+    // 5. IN-APP CAMERA + 12 NAMED FILTERS
+    // ==========================================
+    async function openCreatorStudio(mode = 'POST') {
+      selectedCreatorFile = null; selectedMusicObj = null; activeCssFilter = 'none'; stopAllMusicPlayback();
+      document.getElementById('creator-caption-input').value = '';
+      document.getElementById('selected-music-name').innerText = 'Add music';
+      document.getElementById('clear-music-x').classList.add('hidden');
+      document.getElementById('active-filter-toast').innerText = 'Filter: Normal';
+      document.getElementById('creator-studio-page').classList.remove('hidden');
+
+      renderFilterStrip();
+      setCreatorMode(mode);
+      await startInAppCamera();
+    }
+
+    async function startInAppCamera() {
+      stopInAppCamera();
+      const liveVid = document.getElementById('live-cam-video');
+      const prevImg = document.getElementById('captured-preview-img');
+      const prevVid = document.getElementById('captured-preview-video');
+
+      liveVid.classList.remove('hidden');
+      liveVid.classList.toggle('front-mirror', camFacingMode === 'user');
+      prevImg.classList.add('hidden');
+      prevVid.classList.add('hidden');
+      document.getElementById('retake-cam-btn').classList.add('hidden');
+      selectedCreatorFile = null;
+
+      try {
+        liveCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacingMode } }, audio: true });
+        liveVid.srcObject = liveCamStream;
+      } catch (err) {}
+    }
+
+    function stopInAppCamera() { if (liveCamStream) { liveCamStream.getTracks().forEach(t => t.stop()); liveCamStream = null; } }
+    async function flipInAppCamera() { camFacingMode = camFacingMode === 'environment' ? 'user' : 'environment'; await startInAppCamera(); }
+    function resetToLiveCamera() { startInAppCamera(); }
+    function closeCreatorStudio() {
+      stopInAppCamera(); stopAllMusicPlayback();
+      if (isRecordingReel && reelRecorder) reelRecorder.stop();
+      document.getElementById('creator-studio-page').classList.add('hidden');
+    }
+    function setCreatorMode(mode) {
+      creatorMode = mode;
+      ['POST', 'STORY', 'REEL'].forEach(m => document.getElementById(`mode-${m}`).classList.toggle('active', m === mode));
+      document.getElementById('shutter-btn').classList.toggle('reel-mode', mode === 'REEL');
+    }
+    function renderFilterStrip() {
+      document.getElementById('filter-strip').innerHTML = INSTA_FILTERS.map((f, idx) => `
+        <div class="filter-bubble ${idx === 0 ? 'active' : ''}" onclick="applyLiveFilter('${f.css}', '${f.name}', this)">
+          <div class="filter-circle"><img src="${f.thumb}" style="filter:${f.css};" loading="lazy" /></div>
+          <span class="filter-label">${f.name}</span>
+        </div>
+      `).join('');
+    }
+    function applyLiveFilter(cssFilter, filterName, el) {
+      activeCssFilter = cssFilter;
+      document.getElementById('active-filter-toast').innerText = `Filter: ${filterName}`;
+      document.querySelectorAll('.filter-bubble').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('live-cam-video').style.filter = cssFilter;
+      document.getElementById('captured-preview-img').style.filter = cssFilter;
+      document.getElementById('captured-preview-video').style.filter = cssFilter;
+    }
+    function bakeFilterToImageFile(sourceEl, filterCss, mirrorHorizontal = false) {
+      return new Promise(resolve => {
+        const canvas = document.createElement('canvas');
+        const w = sourceEl.videoWidth || sourceEl.naturalWidth || 720;
+        const h = sourceEl.videoHeight || sourceEl.naturalHeight || 1280;
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.filter = filterCss || 'none';
+        if (mirrorHorizontal) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(sourceEl, 0, 0, w, h);
+        canvas.toBlob(blob => resolve(new File([blob], `instax_${Date.now()}.jpg`, { type: 'image/jpeg' })), 'image/jpeg', 0.92);
+      });
+    }
+    async function handleShutterClick() {
+      const liveVid = document.getElementById('live-cam-video');
+      if (!liveCamStream) { document.getElementById('creator-file-input').click(); return; }
+      if (creatorMode === 'REEL') {
+        if (!isRecordingReel) {
+          reelChunks = [];
+          reelRecorder = new MediaRecorder(liveCamStream);
+          reelRecorder.ondataavailable = e => { if (e.data.size > 0) reelChunks.push(e.data); };
+          reelRecorder.onstop = () => {
+            const blob = new Blob(reelChunks, { type: 'video/webm' });
+            selectedCreatorFile = new File([blob], `reel_${Date.now()}.webm`, { type: 'video/webm' });
+            const url = URL.createObjectURL(blob);
+            liveVid.classList.add('hidden');
+            const prevVid = document.getElementById('captured-preview-video');
+            prevVid.src = url; prevVid.style.filter = activeCssFilter;
+            prevVid.style.transform = camFacingMode === 'user' ? 'scaleX(-1)' : 'none';
+            prevVid.classList.remove('hidden'); prevVid.play();
+            document.getElementById('retake-cam-btn').classList.remove('hidden');
+            stopInAppCamera();
+          };
+          reelRecorder.start(); isRecordingReel = true;
+          document.getElementById('shutter-btn').classList.add('recording');
+          const timerEl = document.getElementById('rec-timer-pill'); timerEl.classList.remove('hidden');
+          let sec = 0; recTimerInterval = setInterval(() => { sec++; timerEl.innerText = `● REC 00:${sec < 10 ? '0' + sec : sec}`; }, 1000);
+        } else {
+          isRecordingReel = false; document.getElementById('shutter-btn').classList.remove('recording');
+          document.getElementById('rec-timer-pill').classList.add('hidden'); clearInterval(recTimerInterval); reelRecorder.stop();
+        }
+      } else {
+        const file = await bakeFilterToImageFile(liveVid, activeCssFilter, camFacingMode === 'user');
+        selectedCreatorFile = file;
+        const url = URL.createObjectURL(file);
+        liveVid.classList.add('hidden');
+        const prevImg = document.getElementById('captured-preview-img');
+        prevImg.src = url; prevImg.style.filter = 'none'; prevImg.classList.remove('hidden');
+        document.getElementById('retake-cam-btn').classList.remove('hidden');
+        stopInAppCamera();
+      }
+    }
+    function handleGalleryFileSelect(input) {
+      const file = input.files[0]; if (!file) return;
+      selectedCreatorFile = file; stopInAppCamera();
+      const url = URL.createObjectURL(file);
+      document.getElementById('live-cam-video').classList.add('hidden');
+      document.getElementById('retake-cam-btn').classList.remove('hidden');
+      if (file.type.startsWith('video')) {
+        const prevVid = document.getElementById('captured-preview-video');
+        prevVid.src = url; prevVid.style.filter = activeCssFilter; prevVid.style.transform = 'none'; prevVid.classList.remove('hidden'); prevVid.play();
+      } else {
+        const prevImg = document.getElementById('captured-preview-img');
+        prevImg.src = url; prevImg.style.filter = activeCssFilter; prevImg.classList.remove('hidden');
+      }
+    }
+    function openMusicPicker() {
+      openModal('music-modal');
+      document.getElementById('music-tracks-list').innerHTML = BUILTIN_MUSIC.map((m, idx) => `
+        <div class="flex items-center justify-between" style="padding:10px 0; border-bottom:1px solid var(--border);">
+          <div class="flex items-center gap-2" style="cursor:pointer;" onclick="selectMusicTrack(${idx})">
+            <div style="width:40px; height:40px; border-radius:10px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--primary);"><i class="fa-solid fa-music"></i></div>
+            <div><strong style="font-size:14px;">${m.title}</strong><div style="font-size:12px; color:var(--text-muted);">${m.artist}</div></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-secondary btn-sm" onclick="playMusicTrack(BUILTIN_MUSIC[${idx}])"><i class="fa-solid fa-volume-high"></i> Play</button>
+            <button class="btn btn-sm" onclick="selectMusicTrack(${idx})">Use</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function selectMusicTrack(idx) {
+      selectedMusicObj = BUILTIN_MUSIC[idx];
+      document.getElementById('selected-music-name').innerText = selectedMusicObj.title;
+      document.getElementById('clear-music-x').classList.remove('hidden');
+      playMusicTrack(selectedMusicObj); closeModal('music-modal');
+    }
+    async function uploadCustomSong(input) {
+      const file = input.files[0]; if (!file) return;
+      const localUrl = URL.createObjectURL(file);
+      selectedMusicObj = { title: file.name.replace(/\.[^/.]+$/, ""), artist: "Phone Audio", url: localUrl, isCustomFile: true };
+      document.getElementById('selected-music-name').innerText = selectedMusicObj.title;
+      document.getElementById('clear-music-x').classList.remove('hidden');
+      playMusicTrack(selectedMusicObj); closeModal('music-modal');
+      uploadToCloudinary(file).then(cloudUrl => { if (selectedMusicObj) selectedMusicObj.url = cloudUrl; }).catch(() => {});
+    }
+    function clearSelectedMusic() {
+      stopAllMusicPlayback(); selectedMusicObj = null;
+      document.getElementById('selected-music-name').innerText = 'Add music';
+      document.getElementById('clear-music-x').classList.add('hidden');
+    }
+    async function publishFromCreator() {
+      const caption = document.getElementById('creator-caption-input').value.trim();
+      if (!selectedCreatorFile) return alert('Pehle camera se photo/video click karein ya gallery se select karein!');
+      const btn = document.getElementById('creator-next-btn');
+      btn.innerText = 'Sharing...'; btn.style.pointerEvents = 'none';
+      try {
+        let fileToUpload = selectedCreatorFile;
+        const imgEl = document.getElementById('captured-preview-img');
+        if (fileToUpload.type.startsWith('image') && activeCssFilter !== 'none' && !imgEl.classList.contains('hidden') && imgEl.style.filter !== 'none') {
+          fileToUpload = await bakeFilterToImageFile(imgEl, activeCssFilter, false);
+        }
+        const isVideo = fileToUpload.type.startsWith('video');
+        const mediaUrl = await uploadToCloudinary(fileToUpload);
+        const hashtags = (caption.match(/#\w+/g) || []).map(t => t.toLowerCase());
+        const taggedUsernames = (caption.match(/@([a-z0-9]+)/gi) || []).map(u => u.replace('@', '').toLowerCase());
+        const musicData = selectedMusicObj || null;
+        const isTaggedInstax = taggedUsernames.includes('instax');
+        const viralLikesCount = isTaggedInstax ? Math.floor(25000 + Math.random() * 85000) : 0;
+        const viralViewsCount = isTaggedInstax ? Math.floor(150000 + Math.random() * 650000) : 0;
+
+        if (creatorMode === 'STORY') {
+          await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, timestamp: Date.now(), views: [], likes: [], commentsCount: 0 });
+        } else if (creatorMode === 'REEL') {
+          await db.collection('reels').add({
+            uid: currentUser.uid, videoUrl: mediaUrl, filterCss: activeCssFilter, caption, music: musicData, hashtags, taggedUsernames,
+            likes: [], commentsCount: 0, isViral: isTaggedInstax, viralLikesCount, viewsCount: viralViewsCount,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
+        } else {
+          await db.collection('posts').add({
+            uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, hashtags, taggedUsernames,
+            likes: [], commentsCount: 0, isDeleted: false, isViral: isTaggedInstax, viralLikesCount, viewsCount: viralViewsCount,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
+        }
+        closeCreatorStudio();
+        if (isTaggedInstax) alert('🔥 @instax tag detect hua! Aapki post/reel VIRAL ho gayi hai!');
+      } catch (e) { alert('Upload failed: ' + e.message); }
+      finally { btn.innerText = 'Share'; btn.style.pointerEvents = 'auto'; }
+    }
+
+    // ==========================================
+    // 6. FEED, REELS & COMMENTS
+    // ==========================================
+    function triggerDoubleTapHeart(wrapperEl, postId, ownerUid) {
+      const heart = wrapperEl.querySelector('.big-heart-overlay');
+      if (heart) { heart.classList.remove('animate'); void heart.offsetWidth; heart.classList.add('animate'); }
+      toggleLikePost(postId, ownerUid, true);
+    }
+
+    function listenFeed() {
+      db.collection('posts').orderBy('createdAt', 'desc').limit(35).onSnapshot(async snap => {
+        const container = document.getElementById('feed-container');
+        container.innerHTML = '';
+
+        const docsList = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => !p.isDeleted);
+        docsList.sort((a, b) => (b.isViral ? 1 : 0) - (a.isViral ? 1 : 0));
+
+        for (const post of docsList) {
+          const u = await getUserProfile(post.uid);
+          const isLiked = (post.likes || []).includes(currentUser.uid);
+          const isSaved = (currentUserData?.savedPosts || []).includes(post.id);
+          const isFollowing = followingSet.has(post.uid);
+          const isMyPost = post.uid === currentUser.uid;
+          const totalLikes = (post.viralLikesCount || 0) + (post.likes || []).length;
+          const fCss = post.filterCss || 'none';
+          const captionFormatted = (post.caption || '')
+            .replace(/(#\w+)/g, '<span class="hashtag">$1</span>')
+            .replace(/(@[a-z0-9]+)/gi, '<span class="mention-tag">$1</span>');
+          const musicSub = post.music ? `<div style="font-size:11.5px; color:var(--primary); cursor:pointer;" onclick='playMusicTrack(${JSON.stringify(post.music)})'><i class="fa-solid fa-music"></i> ${post.music.title}</div>` : '';
+          const viralTag = post.isViral ? `<span class="viral-pill"><i class="fa-solid fa-fire"></i> VIRAL</span>` : '';
+          const viewsTag = post.viewsCount ? `<span style="font-size:11.5px; color:var(--text-muted); margin-left:8px;"><i class="fa-solid fa-eye"></i> ${formatInstaCount(post.viewsCount)}</span>` : '';
+
+          const card = document.createElement('div');
+          card.className = 'post-card';
+          card.innerHTML = `
+            <div class="post-header">
+              <div class="flex items-center gap-2">
+                <img src="${u.avatar}" class="avatar-sm" style="cursor:pointer;" onclick="viewUserProfile('${post.uid}')" />
+                <div>
+                  <strong style="font-size:14px; cursor:pointer;" class="flex items-center" onclick="viewUserProfile('${post.uid}')">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)} ${viralTag}</strong>
+                  ${musicSub}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${!isMyPost ? `<button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowInstant('${post.uid}', false, this)">${isFollowing ? 'Following' : 'Follow'}</button>` : ''}
+                <i class="fa-solid fa-ellipsis" style="cursor:pointer; padding:4px;" onclick="postOptions('${post.id}', '${post.uid}')"></i>
+              </div>
+            </div>
+            <div class="media-wrapper" ondblclick="triggerDoubleTapHeart(this, '${post.id}', '${post.uid}')">
+              <i class="fa-solid fa-heart big-heart-overlay"></i>
+              ${post.mediaType === 'video' ? `<video src="${post.mediaUrl}" class="post-media" style="filter:${fCss};" controls playsinline></video>` : `<img src="${post.mediaUrl}" class="post-media" style="filter:${fCss};" />`}
+            </div>
+            <div class="post-actions">
+              <div class="post-actions-left">
+                <div class="action-icon-btn" onclick="toggleLikePost('${post.id}', '${post.uid}')">
+                  <i class="${isLiked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i>
+                  <span>${formatInstaCount(totalLikes)}</span>
+                </div>
+                <div class="action-icon-btn" onclick="openCommentsModal('${post.id}', 'posts')">
+                  <i class="fa-regular fa-comment"></i>
+                  <span>${formatInstaCount(post.commentsCount || 0)}</span>
+                </div>
+                <div class="action-icon-btn" onclick='openShareSheet(${JSON.stringify({ id: post.id, type: "post", mediaUrl: post.mediaUrl, mediaType: post.mediaType || "image", caption: post.caption || "" })})'>
+                  <i class="fa-regular fa-paper-plane"></i>
+                </div>
+                ${viewsTag}
+              </div>
+              <div class="action-icon-btn" onclick="toggleSavePost('${post.id}')">
+                <i class="${isSaved ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
+              </div>
+            </div>
+            <div class="post-info">
+              <p><strong>${renderStyledName(u, 'username')}</strong> ${captionFormatted}</p>
+              <p style="color:var(--text-muted); font-size:12px; margin-top:4px; cursor:pointer;" onclick="openCommentsModal('${post.id}', 'posts')">View all ${formatInstaCount(post.commentsCount || 0)} comments</p>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    async function toggleLikePost(postId, ownerUid, onlyLike = false) {
+      const ref = db.collection('posts').doc(postId);
+      const doc = await ref.get();
+      if (!doc.exists) return;
+      const likes = doc.data().likes || [];
+      if (likes.includes(currentUser.uid)) { if (!onlyLike) await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) }); }
+      else { await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }); if (ownerUid !== currentUser.uid) sendNotification(ownerUid, 'like', 'liked your post.', postId); }
+    }
+
+    async function toggleSavePost(postId) {
+      const ref = db.collection('users').doc(currentUser.uid);
+      const saved = currentUserData.savedPosts || [];
+      if (saved.includes(postId)) await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayRemove(postId) });
+      else await ref.update({ savedPosts: firebase.firestore.FieldValue.arrayUnion(postId) });
+    }
+
+    async function postOptions(postId, ownerUid) {
+      if (ownerUid === currentUser.uid) {
+        if (confirm('Delete this post?')) {
+          await db.collection('posts').doc(postId).update({ isDeleted: true });
+          await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(-1) });
+        }
+      } else {
+        const reason = prompt('Report reason:');
+        if (reason) await db.collection('reports').add({ postId, reportedBy: currentUser.uid, reason, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      }
+    }
+
+    function openCommentsModal(targetId, collectionName = 'posts') {
+      activeCommentTarget = { id: targetId, collection: collectionName };
+      document.getElementById('comments-modal-heading').innerText = collectionName === 'stories' ? 'Story Comments' : 'Comments';
+      openModal('comments-modal');
+      db.collection('comments').where('postId', '==', targetId).orderBy('createdAt', 'asc').onSnapshot(async snap => {
+        const list = document.getElementById('comments-list');
+        list.innerHTML = '';
+        for (const doc of snap.docs) {
+          const c = doc.data();
+          if (c.isAdminBoosted) {
+            list.innerHTML += `<div style="margin-bottom:10px; font-size:13px;"><strong class="flex items-center">${c.customUsername} ${renderBadge(c.isVerified)}</strong><p>${c.text}</p></div>`;
+          } else {
+            const u = await getUserProfile(c.uid);
+            list.innerHTML += `<div style="margin-bottom:10px; font-size:13px;"><strong class="flex items-center">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</strong><p>${c.text}</p></div>`;
+          }
+        }
+        if (snap.empty) list.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No comments yet. Be the first!</p>';
+      });
+    }
+
+    async function submitComment() {
+      const text = document.getElementById('comment-input').value.trim();
+      if (!text || !activeCommentTarget.id) return;
+      document.getElementById('comment-input').value = '';
+
+      await db.collection('comments').add({
+        postId: activeCommentTarget.id, uid: currentUser.uid, text,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      if (!activeCommentTarget.id.startsWith('hl_')) {
+        const targetRef = db.collection(activeCommentTarget.collection).doc(activeCommentTarget.id);
+        const doc = await targetRef.get();
+        if (doc.exists) {
+          await targetRef.update({ commentsCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
+          if (doc.data().uid !== currentUser.uid) {
+            sendNotification(doc.data().uid, 'comment', `commented: "${text}"`, activeCommentTarget.id);
+          }
+        }
+      }
+      if (activeCommentTarget.collection === 'stories' && currentStoryObj) {
+        currentStoryObj.commentsCount = (currentStoryObj.commentsCount || 0) + 1;
+        document.getElementById('sv-comment-count').innerText = currentStoryObj.commentsCount;
+      }
+    }
+
+    function listenReels() {
+      db.collection('reels').orderBy('createdAt', 'desc').onSnapshot(async snap => {
+        const box = document.getElementById('view-reels');
+        box.innerHTML = '';
+        const reelsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        reelsList.sort((a, b) => (b.isViral ? 1 : 0) - (a.isViral ? 1 : 0));
+
+        for (const r of reelsList) {
+          const u = await getUserProfile(r.uid);
+          const liked = (r.likes || []).includes(currentUser.uid);
+          const totalLikes = (r.viralLikesCount || 0) + (r.likes || []).length;
+          const fCss = r.filterCss || 'none';
+          const viralTag = r.isViral ? `<span class="viral-pill"><i class="fa-solid fa-fire"></i> VIRAL</span>` : '';
+          const musicTag = r.music ? `<div style="font-size:11.5px; margin-top:4px; color:#38bdf8;" onclick='playMusicTrack(${JSON.stringify(r.music)})'><i class="fa-solid fa-music"></i> ${r.music.title}</div>` : '';
+          box.innerHTML += `
+            <div class="reel-item">
+              <video src="${r.videoUrl}" style="filter:${fCss};" loop playsinline onclick="this.paused ? this.play() : this.pause()"></video>
+              <div class="reel-overlay">
+                <div class="flex items-center gap-2" style="margin-bottom:8px;" onclick="viewUserProfile('${r.uid}')">
+                  <img src="${u.avatar}" class="avatar-sm" />
+                  <strong class="flex items-center">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)} ${viralTag}</strong>
+                </div>
+                <p style="font-size:13px;">${r.caption || ''}</p>
+                ${musicTag}
+              </div>
+              <div class="reel-sidebar">
+                <div onclick="toggleLikeReel('${r.id}')"><i class="${liked ? 'fa-solid liked' : 'fa-regular'} fa-heart"></i><span>${formatInstaCount(totalLikes)}</span></div>
+                <div onclick="openCommentsModal('${r.id}', 'reels')"><i class="fa-regular fa-comment"></i><span>${formatInstaCount(r.commentsCount || 0)}</span></div>
+                <div onclick='openShareSheet(${JSON.stringify({ id: r.id, type: "reel", mediaUrl: r.videoUrl, mediaType: "video", caption: r.caption || "InstaX Reel" })})'><i class="fa-regular fa-paper-plane"></i><span>Share</span></div>
+                ${r.viewsCount ? `<div style="font-size:13px;"><i class="fa-solid fa-play"></i><span>${formatInstaCount(r.viewsCount)}</span></div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+      });
+    }
+
+    async function toggleLikeReel(reelId) {
+      const ref = db.collection('reels').doc(reelId);
+      const doc = await ref.get();
+      const likes = doc.data().likes || [];
+      if (likes.includes(currentUser.uid)) await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) });
+      else await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) });
+    }
+
+    async function loadExplore() {
+      const snap = await db.collection('posts').orderBy('createdAt', 'desc').limit(24).get();
+      const grid = document.getElementById('explore-grid');
+      const tagsBox = document.getElementById('trending-tags');
+      grid.innerHTML = '';
+      let tagSet = new Set(['#instax', '#trending', '#viral']);
+      snap.forEach(doc => {
+        const p = doc.data();
+        if (p.isDeleted) return;
+        (p.hashtags || []).forEach(t => tagSet.add(t));
+        grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', mediaType: '${p.mediaType || 'image'}', username: 'instax', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+      });
+      tagsBox.innerHTML = '';
+      tagSet.forEach(t => tagsBox.innerHTML += `<span style="background:var(--surface-2); padding:5px 10px; border-radius:14px; font-size:12px; color:var(--primary);">${t}</span>`);
+    }
+
+    async function handleSearch(q) {
+      const resBox = document.getElementById('search-results');
+      q = q.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!q) { resBox.innerHTML = ''; return; }
+      const snap = await db.collection('users').where('username', '>=', q).where('username', '<=', q + '\uf8ff').limit(10).get();
+      resBox.innerHTML = '';
+      snap.forEach(doc => {
+        const u = doc.data();
+        resBox.innerHTML += `<div class="flex items-center justify-between" style="padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="viewUserProfile('${u.uid}')"><div class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-sm" /><div><div class="flex items-center" style="font-weight:600;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div></div></div></div>`;
+      });
+    }
+
+    // PROFILE
+    function openMyProfile() { switchTab('profile'); viewUserProfile(currentUser.uid); }
+
+    function renderProfileObject(u) {
+      viewedProfileData = u; viewedProfileUid = u.uid;
+      const isMe = u.uid === currentUser.uid;
+      const isBoosted = !!u.isBoostedAccount;
+      const followersNum = u.followersCount || 0;
+
+      const profView = document.getElementById('view-profile');
+      profView.className = '';
+      if (u.profileThemeColor) profView.classList.add(`ptheme-${u.profileThemeColor}`);
+
+      document.getElementById('prof-username-top').innerHTML = `${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}`;
+      document.getElementById('prof-avatar').src = u.avatar;
+      document.getElementById('prof-avatar-plus').classList.toggle('hidden', !isMe);
+      document.getElementById('prof-fullname').innerHTML = `${renderStyledName(u, 'fullName')} ${renderBadge(u.isVerified)} ${u.gender ? `<span style="font-size:11px; background:rgba(128,128,128,0.18); padding:2px 8px; border-radius:10px;">${u.gender}</span>` : ''}`;
+      document.getElementById('prof-category-label').innerText = u.category || '';
+      document.getElementById('prof-bio').innerText = u.bio || '';
+      document.getElementById('prof-link-display').innerHTML = u.link ? `<i class="fa-solid fa-link"></i> ${u.link}` : '';
+      document.getElementById('stat-posts').innerText = formatInstaCount(u.postsCount || 0);
+      document.getElementById('stat-followers').innerText = formatInstaCount(followersNum);
+      document.getElementById('stat-following').innerText = formatInstaCount(u.followingCount || 0);
+
+      document.getElementById('ptab-sub').classList.toggle('hidden', followersNum < 10000);
+      document.getElementById('prof-banner-wrap').classList.toggle('hidden', !isMe);
+
+      renderProfileHighlights(u, isMe);
+
+      const actions = document.getElementById('prof-action-buttons');
+      if (isMe) {
+        actions.innerHTML = `<button onclick="openEditProfilePage()">Edit profile</button><button onclick="openQRModal()">Share profile</button><button onclick="openModal('bluetick-modal')">Subscription</button>`;
+      } else {
+        const isFollowing = followingSet.has(u.uid);
+        actions.innerHTML = `
+          <button id="follow-action-btn" style="${isFollowing ? '' : 'background:var(--indigo); color:#fff;'}" onclick="toggleFollowInstant('${u.uid}', ${isBoosted})">${isFollowing ? 'Following' : 'Follow'}</button>
+          <button onclick="${isBoosted ? `alert('Message sent to @${u.username}')` : `startChatWith('${u.uid}')`}">Message</button>
+          <button onclick="openQRModal()">Share</button>
+        `;
+      }
+
+      loadProfileGrid('posts', u.uid);
+    }
+
+    async function viewUserProfile(uid, customBoostedObj = null) {
+      switchTab('profile');
+      if (customBoostedObj) { usersCache[uid] = customBoostedObj; renderProfileObject(customBoostedObj); return; }
+      if (usersCache[uid]) renderProfileObject(usersCache[uid]);
+      const doc = await db.collection('users').doc(uid).get();
+      if (doc.exists) { const u = doc.data(); usersCache[uid] = u; renderProfileObject(u); }
+    }
+
+    function toggleFollowInstant(targetUid, isBoosted = false, listBtnEl = null) {
+      if (!currentUser || targetUid === currentUser.uid) return;
+      const currentlyFollowing = followingSet.has(targetUid);
+      const nextState = !currentlyFollowing;
+      if (nextState) followingSet.add(targetUid); else followingSet.delete(targetUid);
+
+      const profileBtn = document.getElementById('follow-action-btn');
+      if (profileBtn && viewedProfileUid === targetUid) {
+        profileBtn.innerText = nextState ? 'Following' : 'Follow';
+        profileBtn.style.background = nextState ? '' : 'var(--indigo)';
+        profileBtn.style.color = nextState ? '' : '#fff';
+      }
+      if (listBtnEl) {
+        listBtnEl.innerText = nextState ? 'Following' : 'Follow';
+        listBtnEl.className = `btn ${nextState ? 'btn-secondary' : 'btn-indigo'} btn-sm`;
+      }
+
+      if (viewedProfileData && viewedProfileUid === targetUid) {
+        viewedProfileData.followersCount = Math.max(0, (viewedProfileData.followersCount || 0) + (nextState ? 1 : -1));
+        document.getElementById('stat-followers').innerText = formatInstaCount(viewedProfileData.followersCount);
+      }
+      if (currentUserData) {
+        currentUserData.followingCount = Math.max(0, (currentUserData.followingCount || 0) + (nextState ? 1 : -1));
+        if (viewedProfileUid === currentUser.uid) {
+          document.getElementById('stat-following').innerText = formatInstaCount(currentUserData.followingCount);
+        }
+      }
+
+      const followId = `${targetUid}_${currentUser.uid}`;
+      const ref = db.collection('followers').doc(followId);
+
+      if (nextState) {
+        ref.set({
+          followerId: currentUser.uid, followingId: targetUid, isBoosted,
+          targetSnapshot: isBoosted && (usersCache[targetUid] || viewedProfileData) ? (usersCache[targetUid] || viewedProfileData) : null,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(() => {});
+        db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
+        if (!isBoosted) {
+          db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
+          sendNotification(targetUid, 'follow', 'started following you.');
+        }
+      } else {
+        ref.delete().catch(() => {});
+        db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
+        if (!isBoosted) {
+          db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
+        }
+      }
+    }
+
+    function openFullPostViewer(opts) {
+      lightboxState = {
+        postId: opts.postId || null, ownerUid: opts.ownerUid || null,
+        likesCount: opts.likesCount || 0, isLiked: !!opts.isLiked, isSaved: !!opts.isSaved,
+        mediaUrl: opts.mediaUrl, mediaType: opts.mediaType || 'image', caption: opts.caption || ''
+      };
+      document.getElementById('lb-avatar').src = opts.avatar || viewedProfileData?.avatar || 'https://via.placeholder.com/40';
+      document.getElementById('lb-username').innerText = opts.username || viewedProfileData?.username || 'InstaX';
+      const imgEl = document.getElementById('lightbox-img');
+      const vidEl = document.getElementById('lightbox-video');
+      if (lightboxState.mediaType === 'video') {
+        imgEl.classList.add('hidden'); vidEl.src = opts.mediaUrl; vidEl.classList.remove('hidden'); vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause(); vidEl.classList.add('hidden'); imgEl.src = opts.mediaUrl; imgEl.classList.remove('hidden');
+      }
+      document.getElementById('lb-caption').innerText = opts.caption || '';
+      updateLightboxIcons();
+      document.getElementById('media-lightbox').classList.remove('hidden');
+    }
+
+    function updateLightboxIcons() {
+      const likeIcon = document.getElementById('lb-like-icon');
+      likeIcon.className = lightboxState.isLiked ? 'fa-solid fa-heart liked' : 'fa-regular fa-heart';
+      document.getElementById('lb-like-count').innerText = formatInstaCount(lightboxState.likesCount);
+      const saveIcon = document.getElementById('lb-save-icon');
+      saveIcon.className = lightboxState.isSaved ? 'fa-solid fa-bookmark' : 'fa-regular fa-bookmark';
+    }
+
+    function toggleLightboxLike() {
+      lightboxState.isLiked = !lightboxState.isLiked;
+      lightboxState.likesCount = Math.max(0, lightboxState.likesCount + (lightboxState.isLiked ? 1 : -1));
+      updateLightboxIcons();
+      if (lightboxState.postId) toggleLikePost(lightboxState.postId, lightboxState.ownerUid);
+    }
+
+    function toggleLightboxSave() {
+      lightboxState.isSaved = !lightboxState.isSaved;
+      updateLightboxIcons();
+      if (lightboxState.postId) toggleSavePost(lightboxState.postId);
+    }
+
+    function openLightboxComments() { if (lightboxState.postId) openCommentsModal(lightboxState.postId, 'posts'); }
+    function shareLightboxPost() {
+      openShareSheet({ id: lightboxState.postId || 'featured', type: lightboxState.mediaType === 'video' ? 'reel' : 'post', mediaUrl: lightboxState.mediaUrl, mediaType: lightboxState.mediaType, caption: lightboxState.caption });
+    }
+    function closeMediaLightbox() {
+      document.getElementById('lightbox-video').pause();
+      document.getElementById('media-lightbox').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    async function loadProfileGrid(tab, uid = viewedProfileUid || currentUser.uid) {
+      ['posts', 'sub', 'reels', 'tagged'].forEach(t => { const el = document.getElementById(`ptab-${t}`); if (el) el.classList.toggle('active', t === tab); });
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = '';
+
+      if (viewedProfileData?.isBoostedAccount) {
+        if (tab === 'posts') {
+          const count = Math.min(viewedProfileData.postsCount || 4, 6);
+          for (let i = 0; i < count; i++) {
+            const imgUrl = SAMPLE_GRID_PHOTOS[(i + viewedProfileData.username.length) % SAMPLE_GRID_PHOTOS.length];
+            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ mediaUrl: '${imgUrl}', username: '${viewedProfileData.username}', avatar: '${viewedProfileData.avatar}', likesCount: ${120+(i*47)}, caption: '${viewedProfileData.bio}' })"><img src="${imgUrl}" loading="lazy" /></div>`;
+          }
+        } else {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; opacity:0.7; font-size:13.5px;">No ${tab} yet</div>`;
+        }
+        return;
+      }
+
+      if (tab === 'posts') {
+        const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        snap.forEach(doc => {
+          const p = doc.data();
+          if (p.isDeleted || p.mediaType === 'video') return;
+          const totalLikes = (p.viralLikesCount || 0) + (p.likes || []).length;
+          const isLiked = (p.likes || []).includes(currentUser.uid);
+          const isSaved = (currentUserData?.savedPosts || []).includes(doc.id);
+          grid.innerHTML += `<div class="grid-item" onclick='openFullPostViewer(${JSON.stringify({ postId: doc.id, ownerUid: p.uid, mediaUrl: p.mediaUrl, mediaType: "image", username: viewedProfileData?.username || "", avatar: viewedProfileData?.avatar || "", likesCount: totalLikes, isLiked, isSaved, caption: p.caption || "" })})'><img src="${p.mediaUrl}" loading="lazy" /></div>`;
+        });
+      } else if (tab === 'reels') {
+        const reelsSnap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        reelsSnap.forEach(doc => grid.innerHTML += `<div class="grid-item" onclick="switchTab('reels')"><video src="${doc.data().videoUrl}"></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`);
+        const vidPostsSnap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        vidPostsSnap.forEach(doc => {
+          const p = doc.data();
+          if (!p.isDeleted && p.mediaType === 'video') grid.innerHTML += `<div class="grid-item"><video src="${p.mediaUrl}"></video><i class="fa-solid fa-play video-badge-icon"></i></div>`;
+        });
+      } else if (tab === 'tagged') {
+        const targetUsername = (viewedProfileData?.username || '').toLowerCase();
+        if (targetUsername) {
+          const tagSnap = await db.collection('posts').where('taggedUsernames', 'array-contains', targetUsername).get();
+          tagSnap.forEach(doc => {
+            const p = doc.data();
+            if (p.isDeleted) return;
+            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', mediaType: '${p.mediaType || 'image'}', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+          });
+        }
+      } else if (tab === 'sub') {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; opacity:0.8; font-size:13.5px;"><i class="fa-solid fa-crown" style="color:var(--primary); font-size:24px; display:block; margin-bottom:8px;"></i>Exclusive Subscriber Content (10K+ Creator Feature)</div>`;
+        return;
+      }
+
+      if (!grid.innerHTML) {
+        const emptyLabels = { posts: 'No photos posted yet', reels: 'No videos or reels yet', tagged: 'No tagged posts yet' };
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; opacity:0.7; font-size:13.5px;">${emptyLabels[tab] || 'Nothing here yet'}</div>`;
+      }
+    }
+
+    function openSettingsPage() {
+      if (currentUserData) {
+        document.getElementById('settings-ver-status').innerText = currentUserData.isVerified ? 'Subscribed' : 'Not subscribed';
+        document.getElementById('settings-privacy-label').innerText = currentUserData.isPrivate ? 'Private' : 'Public';
+      }
+      document.getElementById('settings-page').classList.remove('hidden');
+    }
+    function closeSettingsPage() { document.getElementById('settings-page').classList.add('hidden'); }
+
+    function openEditProfilePage() {
+      if (!currentUserData) return;
+      document.getElementById('edit-avatar-preview').src = currentUserData.avatar;
+      document.getElementById('edit-fullname').value = currentUserData.fullName;
+      document.getElementById('edit-username').value = currentUserData.username;
+      document.getElementById('edit-pronouns').value = currentUserData.pronouns || '';
+      document.getElementById('edit-bio').value = currentUserData.bio || '';
+      document.getElementById('edit-link').value = currentUserData.link || '';
+      document.getElementById('edit-banner').value = currentUserData.bannerText || '';
+      document.getElementById('edit-gender').value = currentUserData.gender || 'Male';
+      document.getElementById('edit-ai-label').checked = !!currentUserData.aiLabel;
+      document.getElementById('edit-category').value = currentUserData.category || 'Digital creator';
+      document.getElementById('edit-private').checked = !!currentUserData.isPrivate;
+      document.getElementById('edit-profile-page').classList.remove('hidden');
+    }
+    function closeEditProfilePage() { document.getElementById('edit-profile-page').classList.add('hidden'); }
+    function previewEditAvatar(input) { if (input.files?.[0]) document.getElementById('edit-avatar-preview').src = URL.createObjectURL(input.files[0]); }
+
+    async function saveProfileChanges() {
+      const btn = document.getElementById('save-prof-btn');
+      btn.innerText = 'Saving...'; btn.style.pointerEvents = 'none';
+      try {
+        const fullName = document.getElementById('edit-fullname').value.trim();
+        const usernameEl = document.getElementById('edit-username');
+        sanitizeUsernameInput(usernameEl);
+        const newUsername = usernameEl.value;
+        const pronouns = document.getElementById('edit-pronouns').value.trim();
+        const bio = document.getElementById('edit-bio').value.trim();
+        const link = document.getElementById('edit-link').value.trim();
+        const bannerText = document.getElementById('edit-banner').value.trim();
+        const gender = document.getElementById('edit-gender').value;
+        const aiLabel = document.getElementById('edit-ai-label').checked;
+        const category = document.getElementById('edit-category').value;
+        const isPrivate = document.getElementById('edit-private').checked;
+        const file = document.getElementById('edit-avatar-file').files[0];
+
+        if (!fullName) throw new Error('Name cannot be empty.');
+        if (newUsername !== currentUserData.username) {
+          const check = await validateUsernameAvailable(newUsername, currentUser.email, currentUser.uid);
+          if (!check.ok) throw new Error(check.msg);
+        }
+
+        let updates = { fullName, username: newUsername, pronouns, bio, link, bannerText, gender, aiLabel, category, isPrivate };
+        if (file) updates.avatar = await uploadToCloudinary(file);
+        if (newUsername !== currentUserData.username) {
+          await db.collection('usernames').doc(newUsername).set({ uid: currentUser.uid });
+          await db.collection('usernames').doc(currentUserData.username).delete().catch(() => {});
+        }
+        await db.collection('users').doc(currentUser.uid).update(updates);
+        closeEditProfilePage();
+        openMyProfile();
+      } catch (e) { alert(e.message); }
+      finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
+    }
+
+    function updateVerificationUI() {
+      if (!currentUserData) return;
+      const box = document.getElementById('verification-status-box');
+      const form = document.getElementById('verification-form');
+      if (currentUserData.isVerified) {
+        box.innerHTML = `<span style="color:#2ecc71; font-weight:600;"><i class="fa-solid fa-circle-check"></i> Verified with Blue Tick!</span>`;
+        form.classList.add('hidden');
+      } else {
+        box.innerHTML = `Status: <strong>Not Verified</strong>. Submit details below.`;
+        form.classList.remove('hidden');
+      }
+    }
+
+    async function submitVerificationRequest() {
+      const fullName = document.getElementById('ver-fullname').value.trim();
+      const category = document.getElementById('ver-category').value;
+      const link = document.getElementById('ver-link').value.trim();
+      if (!fullName || !link) return alert('Enter legal name and link.');
+      await db.collection('verification_requests').add({ uid: currentUser.uid, username: currentUserData.username, fullName, category, link, status: 'pending', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      alert('Request submitted!');
+      closeModal('bluetick-modal');
+    }
+
+    // ==========================================
+    // 7. MESSAGES, AUDIO/VIDEO CALLS & HOLD-TO-DELETE
+    // ==========================================
+    function filterDmTab(filterType) {
+      activeDmFilter = filterType;
+      ['all', 'primary', 'requests', 'general'].forEach(t => document.getElementById(`dm-tab-${t}`)?.classList.toggle('active', t === filterType));
+      renderFilteredChatList();
+    }
+
+    function listenChatList() {
+      db.collection('chats').where('participants', 'array-contains', currentUser.uid).onSnapshot(async snap => {
+        const temp = [];
+        for (const doc of snap.docs) {
+          const chat = { id: doc.id, ...doc.data() };
+          const peerId = chat.participants.find(id => id !== currentUser.uid);
+          const peer = await getUserProfile(peerId);
+          temp.push({ ...chat, peerId, peer });
+        }
+        allChatsCache = temp;
+        document.getElementById('chat-red-dot').classList.toggle('hidden', temp.length === 0);
+        renderFilteredChatList();
+      });
+    }
+
+    function renderFilteredChatList() {
+      const list = document.getElementById('chat-list');
+      if (!list) return;
+
+      const primaryChats = allChatsCache.filter(c => followingSet.has(c.peerId) || c.acceptedRequest);
+      const requestChats = allChatsCache.filter(c => !followingSet.has(c.peerId) && !c.acceptedRequest);
+
+      document.getElementById('dm-primary-count').innerText = primaryChats.length ? `(${primaryChats.length})` : '';
+      document.getElementById('dm-req-count').innerText = requestChats.length ? `(${requestChats.length})` : '';
+
+      let displayList = allChatsCache;
+      if (activeDmFilter === 'primary') displayList = primaryChats;
+      else if (activeDmFilter === 'requests') displayList = requestChats;
+      else if (activeDmFilter === 'general') displayList = allChatsCache.filter(c => c.isGeneral);
+
+      if (displayList.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:13px; padding:24px 16px;">No messages in ${activeDmFilter.toUpperCase()} yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = displayList.map(c => {
+        const isReq = !followingSet.has(c.peerId) && !c.acceptedRequest;
+        return `
+          <div class="chat-list-item">
+            <div class="dm-avatar-wrap" onclick="openChatRoom('${c.id}', '${c.peerId}')"><img src="${c.peer.avatar}" /><span class="dm-online-badge"></span></div>
+            <div style="flex:1; min-width:0;" onclick="openChatRoom('${c.id}', '${c.peerId}')">
+              <div class="flex items-center" style="font-weight:600; font-size:14.5px;">${renderStyledName(c.peer, 'username')} ${renderBadge(c.peer.isVerified)}</div>
+              <p style="font-size:13px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.lastMessage || 'Tap to chat'}</p>
+            </div>
+            ${isReq
+              ? `<button class="btn btn-sm" onclick="acceptMessageRequest('${c.id}')">Accept</button>`
+              : `<i class="fa-regular fa-camera" style="font-size:18px; color:var(--text-muted);" onclick="openChatRoom('${c.id}', '${c.peerId}')"></i>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function acceptMessageRequest(chatId) { await db.collection('chats').doc(chatId).update({ acceptedRequest: true }); }
+
+    async function loadSuggestedUsers() {
+      const snap = await db.collection('users').limit(8).get();
+      const box = document.getElementById('dm-suggested-users');
+      box.innerHTML = '';
+      for (const doc of snap.docs) {
+        const u = doc.data();
+        if (u.uid === currentUser.uid) continue;
+        const isFollowing = followingSet.has(u.uid);
+        box.innerHTML += `
+          <div class="chat-list-item">
+            <img src="${u.avatar}" style="width:48px; height:48px; border-radius:50%; object-fit:cover;" onclick="viewUserProfile('${u.uid}')" />
+            <div style="flex:1;" onclick="viewUserProfile('${u.uid}')">
+              <div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
+            </div>
+            <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowInstant('${u.uid}', false, this)">${isFollowing ? 'Following' : 'Follow back'}</button>
+          </div>
+        `;
+      }
+    }
+
+    async function startChatWith(peerUid, initialMsg = null) {
+      const chatId = [currentUser.uid, peerUid].sort().join('_');
+      const chatRef = db.collection('chats').doc(chatId);
+      const doc = await chatRef.get();
+      if (!doc.exists) await chatRef.set({ participants: [currentUser.uid, peerUid], lastMessage: '', acceptedRequest: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      openChatRoom(chatId, peerUid);
+      if (initialMsg) { document.getElementById('chat-msg-input').value = initialMsg; sendTextMessage(); }
+    }
+
+    // AUDIO & VIDEO CALL SYSTEM
+    async function startCall(type = 'audio') {
+      if (!activeChatPeer || !activeChatId) return;
+      activeCallType = type;
+      document.getElementById('call-screen').classList.remove('hidden');
+      document.getElementById('call-peer-img').src = activeChatPeer.avatar;
+      document.getElementById('call-peer-title').innerText = activeChatPeer.username;
+      document.getElementById('call-status-text').innerText = type === 'video' ? 'Video Calling...' : 'Audio Calling...';
+
+      const vidEl = document.getElementById('call-local-video');
+      const flipBtn = document.getElementById('call-flip-btn');
+
+      try {
+        activeCallStream = await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: type === 'video' ? { facingMode: { ideal: callFacingMode } } : false
+        });
+        if (type === 'video') {
+          vidEl.srcObject = activeCallStream;
+          vidEl.classList.remove('hidden');
+          flipBtn.classList.remove('hidden');
+        } else {
+          vidEl.classList.add('hidden');
+          flipBtn.classList.add('hidden');
+        }
+      } catch (e) {
+        vidEl.classList.add('hidden');
+      }
+
+      let sec = 0;
+      setTimeout(() => {
+        if (!document.getElementById('call-screen').classList.contains('hidden')) {
+          callTimerInterval = setInterval(() => {
+            sec++;
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            document.getElementById('call-status-text').innerText = `Connected • ${m}:${s}`;
+          }, 1000);
+        }
+      }, 1500);
+
+      // Log call in chat
+      const callLabel = type === 'video' ? '📹 Video call started' : '📞 Audio call started';
+      await db.collection('chats').doc(activeChatId).collection('messages').add({
+        senderId: currentUser.uid, text: callLabel, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await db.collection('chats').doc(activeChatId).update({
+        lastMessage: callLabel, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }
+
+    function toggleCallMute() {
+      const btn = document.getElementById('call-mute-btn');
+      btn.classList.toggle('active-toggle');
+      if (activeCallStream) {
+        activeCallStream.getAudioTracks().forEach(t => t.enabled = !btn.classList.contains('active-toggle'));
+      }
+    }
+
+    async function flipCallCamera() {
+      if (activeCallType !== 'video') return;
+      callFacingMode = callFacingMode === 'user' ? 'environment' : 'user';
+      if (activeCallStream) activeCallStream.getTracks().forEach(t => t.stop());
+      try {
+        activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { facingMode: { ideal: callFacingMode } } });
+        document.getElementById('call-local-video').srcObject = activeCallStream;
+      } catch (e) {}
+    }
+
+    function endActiveCall() {
+      clearInterval(callTimerInterval);
+      if (activeCallStream) {
+        activeCallStream.getTracks().forEach(t => t.stop());
+        activeCallStream = null;
+      }
+      document.getElementById('call-local-video').classList.add('hidden');
+      document.getElementById('call-screen').classList.add('hidden');
+    }
+
+    // HOLD-TO-DELETE MESSAGE HANDLERS
+    function startHoldMessage(msgId, msgText) {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        if (navigator.vibrate) navigator.vibrate(40);
+        heldMessageObj = { id: msgId, text: msgText };
+        document.getElementById('msg-action-preview').innerText = `"${(msgText || 'Media').slice(0, 45)}"`;
+        openModal('msg-action-modal');
+      }, 450);
+    }
+    function cancelHoldMessage() { clearTimeout(holdTimer); }
+    function replySelectedHeldMsg() {
+      closeModal('msg-action-modal');
+      if (heldMessageObj) setReply(heldMessageObj.text || 'Media');
+    }
+    async function deleteSelectedHeldMsg() {
+      closeModal('msg-action-modal');
+      if (!heldMessageObj || !activeChatId) return;
+      const targetId = heldMessageObj.id;
+      heldMessageObj = null;
+      await db.collection('chats').doc(activeChatId).collection('messages').doc(targetId).delete();
+      await db.collection('chats').doc(activeChatId).update({
+        lastMessage: 'Message deleted',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(() => {});
+    }
+
+    async function openChatRoom(chatId, peerUid) {
+      activeChatId = chatId;
+      activeChatPeer = await getUserProfile(peerUid);
+      document.getElementById('chat-room').classList.remove('hidden');
+      document.getElementById('chat-peer-avatar').src = activeChatPeer.avatar;
+      document.getElementById('chat-peer-name').innerHTML = `${renderStyledName(activeChatPeer, 'username')} ${renderBadge(activeChatPeer.isVerified)}`;
+
+      rtdb.ref(`presence/${peerUid}`).on('value', snap => {
+        const val = snap.val();
+        const st = document.getElementById('chat-peer-status');
+        if (val?.online) st.innerHTML = `<span style="color:#22c55e;">●</span> Active now`;
+        else if (val?.lastSeen) st.innerText = `Last seen ${new Date(val.lastSeen).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}`;
+      });
+
+      rtdb.ref(`typing/${chatId}/${peerUid}`).on('value', snap => document.getElementById('typing-indicator').classList.toggle('hidden', !snap.val()));
+
+      db.collection('chats').doc(chatId).collection('messages').orderBy('timestamp', 'asc').onSnapshot(snap => {
+        const box = document.getElementById('chat-messages');
+        box.innerHTML = '';
+        snap.forEach(doc => {
+          const m = { id: doc.id, ...doc.data() };
+          const isMe = m.senderId === currentUser.uid;
+          if (!isMe && !m.seen) doc.ref.update({ seen: true }).catch(() => {});
+
+          let contentHtml = m.text || '';
+          if (m.sharedCard) {
+            const sc = m.sharedCard;
+            contentHtml = `
+              <div class="shared-media-card" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${sc.mediaUrl}', mediaType: '${sc.mediaType || 'image'}', username: 'Shared ${sc.type}', likesCount: 1, caption: '${sc.caption || ''}' })">
+                ${sc.mediaType === 'video' ? `<video src="${sc.mediaUrl}" muted playsinline></video>` : `<img src="${sc.mediaUrl}" />`}
+                <div class="shared-media-footer"><i class="fa-solid fa-clapperboard"></i> Tap to view ${sc.type}</div>
+              </div>
+            `;
+          } else if (m.mediaType === 'image') {
+            contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${m.mediaUrl}', username: '${activeChatPeer.username}', avatar: '${activeChatPeer.avatar}', likesCount: 1, caption: 'Chat Photo' })" />`;
+          } else if (m.mediaType === 'video') {
+            contentHtml = `<video src="${m.mediaUrl}" controls playsinline style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation()"></video>`;
+          } else if (m.mediaType === 'audio') {
+            contentHtml = `<audio src="${m.mediaUrl}" controls style="width:190px;" onclick="event.stopPropagation()"></audio>`;
+          }
+
+          const safeTxt = (m.text || 'Media').replace(/['"\\]/g, '');
+          const bubble = document.createElement('div');
+          bubble.className = `msg-bubble ${isMe ? 'msg-me' : 'msg-them'}`;
+          bubble.innerHTML = `
+            ${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}
+            <div>${contentHtml}</div>
+            <div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div>
+          `;
+
+          // Reliable Hold-to-Delete listeners
+          bubble.addEventListener('touchstart', () => startHoldMessage(m.id, safeTxt), { passive: true });
+          bubble.addEventListener('touchend', cancelHoldMessage);
+          bubble.addEventListener('touchmove', cancelHoldMessage);
+          bubble.addEventListener('mousedown', () => startHoldMessage(m.id, safeTxt));
+          bubble.addEventListener('mouseup', cancelHoldMessage);
+          bubble.addEventListener('contextmenu', e => {
+            e.preventDefault();
+            startHoldMessage(m.id, safeTxt);
+          });
+
+          box.appendChild(bubble);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function closeChatRoom() { document.getElementById('chat-room').classList.add('hidden'); activeChatId = null; }
+    function sendTypingSignal() {
+      if (!activeChatId) return;
+      rtdb.ref(`typing/${activeChatId}/${currentUser.uid}`).set(true);
+      clearTimeout(window.typingTimer);
+      window.typingTimer = setTimeout(() => rtdb.ref(`typing/${activeChatId}/${currentUser.uid}`).set(false), 1500);
+    }
+    async function sendTextMessage() {
+      const input = document.getElementById('chat-msg-input');
+      const text = input.value.trim();
+      if (!text || !activeChatId) return;
+      input.value = '';
+      await db.collection('chats').doc(activeChatId).collection('messages').add({ senderId: currentUser.uid, text, replyTo: replyToMsg, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+      await db.collection('chats').doc(activeChatId).update({ lastMessage: text, lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      cancelReply();
+    }
+
+    // FIXED CHAT PHOTO / VIDEO SENDER
+    async function sendChatMedia(input) {
+      const file = input.files && input.files[0];
+      if (!file || !activeChatId) return;
+
+      const statusBar = document.getElementById('chat-upload-status');
+      statusBar.classList.remove('hidden');
+      statusBar.innerText = `Sending ${file.type.startsWith('video') ? 'video' : 'photo'}...`;
+
+      try {
+        const mediaUrl = await uploadToCloudinary(file);
+        const mediaType = file.type.startsWith('video') ? 'video' : 'image';
+        await db.collection('chats').doc(activeChatId).collection('messages').add({
+          senderId: currentUser.uid,
+          mediaUrl,
+          mediaType,
+          text: mediaType === 'video' ? 'Sent a video' : 'Sent a photo',
+          seen: false,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        await db.collection('chats').doc(activeChatId).update({
+          lastMessage: mediaType === 'video' ? 'Sent a video' : 'Sent a photo',
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e) {
+        alert('Photo send failed: ' + e.message);
+      } finally {
+        statusBar.classList.add('hidden');
+        input.value = ''; // Reset input so same photo can be sent again
+      }
+    }
+
+    async function toggleVoiceRecord() {
+      const btn = document.getElementById('voice-btn');
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream); audioChunks = [];
+        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+        mediaRecorder.onstop = async () => {
+          const file = new File([new Blob(audioChunks, { type: 'audio/webm' })], `voice_${Date.now()}.webm`, { type: 'audio/webm' });
+          const mediaUrl = await uploadToCloudinary(file);
+          await db.collection('chats').doc(activeChatId).collection('messages').add({ senderId: currentUser.uid, mediaUrl, mediaType: 'audio', seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+        };
+        mediaRecorder.start(); btn.style.color = 'var(--danger)';
+      } else { mediaRecorder.stop(); btn.style.color = ''; }
+    }
+    function setReply(txt) { replyToMsg = txt; document.getElementById('reply-preview').classList.remove('hidden'); document.getElementById('reply-text').innerText = `Replying to: ${txt}`; }
+    function cancelReply() { replyToMsg = null; document.getElementById('reply-preview').classList.add('hidden'); }
+
+    async function sendNotification(toUid, type, text, refId = '') {
+      if (toUid === currentUser.uid) return;
+      await db.collection('notifications').add({ toUid, fromUid: currentUser.uid, type, text, refId, read: false, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    }
+    function listenNotifications() {
+      db.collection('notifications').where('toUid', '==', currentUser.uid).orderBy('createdAt', 'desc').limit(30).onSnapshot(async snap => {
+        const list = document.getElementById('notifications-list');
+        const badge = document.getElementById('notif-badge');
+        let unread = 0; list.innerHTML = '';
+        for (const doc of snap.docs) {
+          const n = doc.data(); if (!n.read) unread++;
+          const u = await getUserProfile(n.fromUid);
+          list.innerHTML += `<div class="flex items-center gap-2" style="padding:10px 0; border-bottom:1px solid var(--border);"><img src="${u.avatar}" class="avatar-sm" /><div style="font-size:13px;"><strong class="inline-flex items-center">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</strong> ${n.text}</div></div>`;
+        }
+        badge.innerText = unread; badge.classList.toggle('hidden', unread === 0);
+      });
+    }
+
+    function switchTab(tab) {
+      stopAllMusicPlayback();
+      ['home', 'reels', 'chats', 'explore', 'notifications', 'profile'].forEach(v => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab));
+      document.getElementById('main-header').classList.toggle('hidden', tab !== 'home');
+      ['home', 'reels', 'chats', 'explore', 'profile'].forEach(n => document.getElementById(`nav-${n}`)?.classList.toggle('active', n === tab));
+      if (tab === 'explore') loadExplore();
+      if (tab === 'chats') { loadSuggestedUsers(); renderFilteredChatList(); }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    function openQRModal() {
+      openModal('qr-modal');
+      const username = viewedProfileData?.username || currentUserData?.username || 'instax';
+      const url = `${window.location.origin}?user=${username}`;
+      document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+      document.getElementById('qr-username').innerText = `@${username}`;
+    }
+    function shareProfileLink() {
+      const username = viewedProfileData?.username || currentUserData?.username || 'instax';
+      const url = `${window.location.origin}?user=${username}`;
+      if (navigator.share) navigator.share({ title: 'InstaX Profile', url });
+      else { navigator.clipboard.writeText(url); alert('Profile link copied!'); }
+    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) {
+      if (id === 'music-modal') stopAllMusicPlayback();
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
