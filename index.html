@@ -50,7 +50,7 @@
     .gap-2 { gap: 8px; }
     .gap-3 { gap: 12px; }
 
-    /* Admin-Granted Colorful Name Styles */
+    /* Admin-Granted Colorful Name & Premium Plus Pill */
     .cname-rainbow {
       background: linear-gradient(90deg, #ff3b30, #ff9500, #ffcc00, #34c759, #007aff, #af52de);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
@@ -70,6 +70,13 @@
     .cname-emerald {
       background: linear-gradient(90deg, #10b981, #a7f3d0, #059669);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800 !important;
+    }
+    .premium-plus-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      color: #fff; font-size: 9.5px; font-weight: 800;
+      padding: 2px 6px; border-radius: 8px; margin-left: 5px;
+      box-shadow: 0 2px 8px rgba(236, 72, 153, 0.35);
     }
 
     @keyframes pageFadeSlide {
@@ -217,7 +224,20 @@
     .filter-label { font-size: 10.5px; font-weight: 600; color: #fff; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-shadow: 0 1px 4px rgba(0,0,0,0.95); }
     .filter-bubble.active .filter-label { color: #38bdf8; }
 
-    .creator-bottom-dock { padding: 10px 16px 16px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 25; }
+    .creator-tag-bar {
+      display: flex; align-items: center; gap: 8px; padding: 6px 14px 4px; background: #000; overflow-x: auto; scrollbar-width: none;
+    }
+    .creator-tag-bar::-webkit-scrollbar { display: none; }
+    .tag-pill-btn {
+      background: #18181b; border: 1px solid #3f3f46; color: #e4e4e7;
+      padding: 5px 11px; border-radius: 16px; font-size: 11.5px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tag-pill-btn.tagged-active {
+      background: linear-gradient(90deg, #0095f6, #6366f1); border-color: transparent; color: #fff;
+    }
+
+    .creator-bottom-dock { padding: 8px 16px 16px; background: #000; display: flex; flex-direction: column; align-items: center; gap: 10px; z-index: 25; }
     .shutter-row { width: 100%; display: flex; justify-content: space-around; align-items: center; }
     .shutter-outer { width: 72px; height: 72px; border-radius: 50%; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .shutter-inner { width: 58px; height: 58px; border-radius: 50%; background: #fff; transition: 0.15s; }
@@ -349,19 +369,11 @@
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 40px 20px 36px; text-align: center;
     }
-    #call-local-video {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.85;
-    }
+    #call-local-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; opacity: 0.85; }
     .call-top-info { position: relative; z-index: 5; }
     .call-avatar-big { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); margin: 0 auto 14px; box-shadow: 0 0 30px rgba(0,149,246,0.45); }
-    .call-controls-bar {
-      position: relative; z-index: 5; display: flex; justify-content: center; gap: 20px; align-items: center;
-    }
-    .call-ctrl-btn {
-      width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.18);
-      backdrop-filter: blur(10px); border: none; color: #fff; font-size: 20px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .call-controls-bar { position: relative; z-index: 5; display: flex; justify-content: center; gap: 20px; align-items: center; }
+    .call-ctrl-btn { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.18); backdrop-filter: blur(10px); border: none; color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .call-ctrl-btn.end-call { background: var(--danger); width: 64px; height: 64px; font-size: 23px; }
     .call-ctrl-btn.active-toggle { background: #fff; color: #000; }
 
@@ -502,7 +514,7 @@
       </div>
 
       <div class="prof-bio-area">
-        <div id="prof-fullname" style="font-weight:700; display:flex; align-items:center; gap:6px;">Full Name</div>
+        <div id="prof-fullname" style="font-weight:700; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">Full Name</div>
         <div id="prof-category-label" style="font-size:12.5px; color:var(--text-muted);"></div>
         <p id="prof-bio" style="margin-top:3px; white-space:pre-line;"></p>
         <div id="prof-link-display" style="margin-top:4px; font-size:13px; color:var(--primary); font-weight:600;"></div>
@@ -631,7 +643,7 @@
     </div>
   </div>
 
-  <!-- IN-APP INSTAGRAM CAMERA STUDIO -->
+  <!-- IN-APP INSTAGRAM CAMERA STUDIO (WITH DIRECT @instax VIRAL TAG OPTION) -->
   <div id="creator-studio-page" class="hidden">
     <div class="creator-topbar">
       <i class="fa-solid fa-xmark" style="font-size:24px; cursor:pointer;" onclick="closeCreatorStudio()"></i>
@@ -662,8 +674,18 @@
 
     <input type="file" id="creator-file-input" accept="image/*,video/*" class="hidden" onchange="handleGalleryFileSelect(this)" />
 
-    <div style="padding:8px 14px 0; background:#000;">
-      <input type="text" id="creator-caption-input" placeholder="Write caption... Tag @instax to go Viral!" style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:4px;" />
+    <!-- Quick Tag Bar for Videos / Reels / Posts -->
+    <div class="creator-tag-bar">
+      <div class="tag-pill-btn" id="quick-tag-instax-btn" onclick="toggleQuickTagInstax()">
+        <i class="fa-solid fa-fire" style="color:#ff512f;"></i> Tag @instax (Go Viral)
+      </div>
+      <div class="tag-pill-btn" onclick="appendCaptionTag('#reels ')">#reels</div>
+      <div class="tag-pill-btn" onclick="appendCaptionTag('#viral ')">#viral</div>
+      <div class="tag-pill-btn" onclick="appendCaptionTag('#trending ')">#trending</div>
+    </div>
+
+    <div style="padding:4px 14px 0; background:#000;">
+      <input type="text" id="creator-caption-input" placeholder="Write caption or tag people (@instax)..." style="background:#18181b; border-color:#27272a; color:#fff; margin-bottom:4px;" />
     </div>
 
     <div class="creator-bottom-dock">
@@ -822,7 +844,7 @@
     </div>
   </div>
 
-  <!-- CHAT ROOM OVERLAY (WITH AUDIO & VIDEO CALL BUTTONS + FIXED MEDIA UPLOAD) -->
+  <!-- CHAT ROOM OVERLAY -->
   <div id="chat-room" class="hidden">
     <header class="app-topbar" style="border-bottom:1px solid var(--border);">
       <div class="flex items-center gap-2">
@@ -1012,25 +1034,19 @@
     let lightboxState = { postId: null, ownerUid: null, likesCount: 0, isLiked: false, isSaved: false, mediaUrl: '', mediaType: 'image', caption: '' };
     let sharePayload = null;
 
-    // Highlight Creator State
     let selectedHighlightItems = [];
     let customHighlightCoverUrl = null;
-
-    // Hold-to-Delete Message State
     let heldMessageObj = null;
     let holdTimer = null;
 
-    // Active Call State
     let activeCallStream = null;
     let callTimerInterval = null;
     let activeCallType = 'audio';
     let callFacingMode = 'user';
 
-    // Connections Full-Screen Page State
     let activeConnTab = 'followers';
     let loadedConnUsers = [];
 
-    // Camera & Filters
     let liveCamStream = null;
     let camFacingMode = 'environment';
     let reelRecorder = null;
@@ -1076,8 +1092,7 @@
       stopAllMusicPlayback();
       if (!trackObj) return;
       if (trackObj.isCustomFile && trackObj.url) {
-        activeAudioEl.src = trackObj.url;
-        activeAudioEl.loop = true;
+        activeAudioEl.src = trackObj.url; activeAudioEl.loop = true;
         activeAudioEl.play().catch(() => {});
         return;
       }
@@ -1101,10 +1116,8 @@
           osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
           gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.34);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + 0.35);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 0.35);
           step++;
         };
         triggerNote();
@@ -1127,11 +1140,11 @@
       </span>
     `;
 
-    // Helper for Admin-granted Colorful Name
     function renderStyledName(u, field = 'username') {
       const text = u?.[field] || 'user';
       const cls = u?.nameColor ? `cname-${u.nameColor}` : '';
-      return `<span class="${cls}">${text}</span>`;
+      const proBadge = u?.isPremiumPlus ? `<span class="premium-plus-badge"><i class="fa-solid fa-crown"></i> PRO+</span>` : '';
+      return `<span class="${cls}">${text}</span>${field === 'username' ? proBadge : ''}`;
     }
 
     function formatInstaCount(num) {
@@ -1161,21 +1174,15 @@
     }
 
     async function validateUsernameAvailable(username, email, currentUid = null) {
-      if (!username || username.length < 3) {
-        return { ok: false, msg: 'Username must be at least 3 characters (a-z, 0-9).' };
-      }
+      if (!username || username.length < 3) return { ok: false, msg: 'Username must be at least 3 characters (a-z, 0-9).' };
       if ((username === 'instax' || username.includes('instax')) && (email || '').toLowerCase() !== ADMIN_OWNER_EMAIL) {
         return { ok: false, msg: 'The username is already use' };
       }
       const unameDoc = await db.collection('usernames').doc(username).get();
-      if (unameDoc.exists && unameDoc.data().uid !== currentUid) {
-        return { ok: false, msg: 'The username is already use' };
-      }
+      if (unameDoc.exists && unameDoc.data().uid !== currentUid) return { ok: false, msg: 'The username is already use' };
       const usersSnap = await db.collection('users').where('username', '==', username).get();
       for (const d of usersSnap.docs) {
-        if (d.id !== currentUid) {
-          return { ok: false, msg: 'The username is already use' };
-        }
+        if (d.id !== currentUid) return { ok: false, msg: 'The username is already use' };
       }
       return { ok: true };
     }
@@ -1193,10 +1200,7 @@
     async function getUserProfile(uid) {
       if (usersCache[uid]) return usersCache[uid];
       const doc = await db.collection('users').doc(uid).get();
-      if (doc.exists) {
-        usersCache[uid] = doc.data();
-        return usersCache[uid];
-      }
+      if (doc.exists) { usersCache[uid] = doc.data(); return usersCache[uid]; }
       return { uid, username: 'user', fullName: 'InstaX User', avatar: 'https://via.placeholder.com/100', isVerified: false };
     }
 
@@ -1222,12 +1226,7 @@
 
       try {
         const check = await validateUsernameAvailable(username, email);
-        if (!check.ok) {
-          showAuthMessage(check.msg, true);
-          btn.disabled = false;
-          btn.innerText = 'Create Account';
-          return;
-        }
+        if (!check.ok) { showAuthMessage(check.msg, true); btn.disabled = false; btn.innerText = 'Create Account'; return; }
 
         btn.innerText = 'Creating Account...';
         const cred = await auth.createUserWithEmailAndPassword(email, pass);
@@ -1293,11 +1292,7 @@
         userRef.onSnapshot(doc => {
           if (doc.exists) {
             currentUserData = doc.data();
-            if (currentUserData.isBanned) {
-              alert('Your account has been suspended by Admin.');
-              logoutUser();
-              return;
-            }
+            if (currentUserData.isBanned) { alert('Your account has been suspended by Admin.'); logoutUser(); return; }
             usersCache[user.uid] = currentUserData;
             document.getElementById('nav-prof-thumb').src = currentUserData.avatar;
             document.getElementById('dm-top-username').innerHTML = renderStyledName(currentUserData, 'username');
@@ -1326,7 +1321,7 @@
     }
 
     // ==========================================
-    // 1. HIGHLIGHTS CREATOR (GALLERY + THUMBNAIL)
+    // 1. HIGHLIGHTS CREATOR
     // ==========================================
     function renderProfileHighlights(u, isMe) {
       const row = document.getElementById('prof-highlights');
@@ -1336,9 +1331,7 @@
       highlights.forEach((h, idx) => {
         html += `
           <div class="highlight-item" onclick="openHighlightStory(${idx})">
-            <div class="highlight-circle">
-              <img src="${h.coverUrl}" />
-            </div>
+            <div class="highlight-circle"><img src="${h.coverUrl}" /></div>
             <span style="font-size:11.5px; margin-top:5px; max-width:66px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${h.title}</span>
           </div>
         `;
@@ -1358,8 +1351,7 @@
     }
 
     async function openCreateHighlightPage() {
-      selectedHighlightItems = [];
-      customHighlightCoverUrl = null;
+      selectedHighlightItems = []; customHighlightCoverUrl = null;
       document.getElementById('highlight-title-input').value = '';
       document.getElementById('hl-live-title-preview').innerText = 'Highlights';
       document.getElementById('hl-live-cover-img').src = currentUserData?.avatar || 'https://via.placeholder.com/150';
@@ -1372,11 +1364,8 @@
       const storiesSnap = await db.collection('stories').where('uid', '==', currentUser.uid).get();
       storiesSnap.forEach(d => items.push({ url: d.data().mediaUrl, type: d.data().mediaType || 'image' }));
 
-      const postsSnap = await db.collection('posts').where('uid', '==', currentUser.uid).limit(15).get();
-      postsSnap.forEach(d => {
-        const p = d.data();
-        if (!p.isDeleted) items.push({ url: p.mediaUrl, type: p.mediaType || 'image' });
-      });
+      const postsSnap = await db.collection('posts').where('uid', '==', currentUser.uid).get();
+      postsSnap.forEach(d => { const p = d.data(); if (!p.isDeleted) items.push({ url: p.mediaUrl, type: p.mediaType || 'image' }); });
 
       if (items.length === 0) {
         picker.innerHTML = '<p style="grid-column:1/-1; font-size:13px; color:var(--text-muted); padding:20px; text-align:center;">Upar "Upload Photo / Video from Gallery" dabakar seedha gallery se Highlight banayein!</p>';
@@ -1384,9 +1373,7 @@
       }
 
       selectedHighlightItems = [items[0]];
-      if (items[0].type !== 'video') {
-        document.getElementById('hl-live-cover-img').src = items[0].url;
-      }
+      if (items[0].type !== 'video') document.getElementById('hl-live-cover-img').src = items[0].url;
 
       picker.innerHTML = items.map((it, i) => `
         <div class="hl-picker-item ${i === 0 ? 'selected' : ''}" onclick="toggleHighlightItem(this, '${it.url}', '${it.type}')">
@@ -1399,29 +1386,21 @@
     function closeCreateHighlightPage() { document.getElementById('create-highlight-page').classList.add('hidden'); }
 
     async function handleHighlightCustomThumb(input) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       document.getElementById('hl-live-cover-img').src = URL.createObjectURL(file);
-      try {
-        customHighlightCoverUrl = await uploadToCloudinary(file);
-        document.getElementById('hl-live-cover-img').src = customHighlightCoverUrl;
-      } catch (e) { alert('Thumbnail upload failed: ' + e.message); }
+      try { customHighlightCoverUrl = await uploadToCloudinary(file); document.getElementById('hl-live-cover-img').src = customHighlightCoverUrl; }
+      catch (e) { alert('Thumbnail upload failed: ' + e.message); }
     }
 
     async function handleHighlightGalleryUpload(input) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       const btn = document.getElementById('save-highlight-btn');
       btn.innerText = 'Uploading...'; btn.style.pointerEvents = 'none';
       try {
         const url = await uploadToCloudinary(file);
         const type = file.type.startsWith('video') ? 'video' : 'image';
         selectedHighlightItems.unshift({ url, type });
-
-        if (!customHighlightCoverUrl && type === 'image') {
-          document.getElementById('hl-live-cover-img').src = url;
-        }
-
+        if (!customHighlightCoverUrl && type === 'image') document.getElementById('hl-live-cover-img').src = url;
         const picker = document.getElementById('highlight-story-picker');
         if (picker.querySelector('p')) picker.innerHTML = '';
         const newEl = document.createElement('div');
@@ -1445,35 +1424,21 @@
     async function saveNewHighlight() {
       const title = document.getElementById('highlight-title-input').value.trim() || 'Highlights';
       if (selectedHighlightItems.length === 0) return alert('Kam se kam ek Photo ya Video select/upload karein!');
-
       const btn = document.getElementById('save-highlight-btn');
       btn.innerText = 'Saving...'; btn.style.pointerEvents = 'none';
-
       try {
         const firstItem = selectedHighlightItems[0];
         const coverUrl = customHighlightCoverUrl || (firstItem.type === 'image' ? firstItem.url : currentUserData.avatar);
-
-        const newHighlight = {
-          title, coverUrl, mediaUrl: firstItem.url, mediaType: firstItem.type,
-          items: selectedHighlightItems, createdAt: Date.now()
-        };
-        await db.collection('users').doc(currentUser.uid).update({
-          highlights: firebase.firestore.FieldValue.arrayUnion(newHighlight)
-        });
-        closeCreateHighlightPage();
-        viewUserProfile(currentUser.uid);
+        const newHighlight = { title, coverUrl, mediaUrl: firstItem.url, mediaType: firstItem.type, items: selectedHighlightItems, createdAt: Date.now() };
+        await db.collection('users').doc(currentUser.uid).update({ highlights: firebase.firestore.FieldValue.arrayUnion(newHighlight) });
+        closeCreateHighlightPage(); viewUserProfile(currentUser.uid);
       } catch (e) { alert(e.message); }
       finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
     }
 
     function openHighlightStory(idx) {
-      const h = (viewedProfileData?.highlights || [])[idx];
-      if (!h) return;
-      openStoryViewer({
-        id: `hl_${viewedProfileData.uid}_${idx}`, uid: viewedProfileData.uid,
-        mediaUrl: h.mediaUrl || h.coverUrl, mediaType: h.mediaType || 'image',
-        caption: h.title, likes: [], commentsCount: 0
-      }, viewedProfileData);
+      const h = (viewedProfileData?.highlights || [])[idx]; if (!h) return;
+      openStoryViewer({ id: `hl_${viewedProfileData.uid}_${idx}`, uid: viewedProfileData.uid, mediaUrl: h.mediaUrl || h.coverUrl, mediaType: h.mediaType || 'image', caption: h.title, likes: [], commentsCount: 0 }, viewedProfileData);
     }
 
     // ==========================================
@@ -1486,7 +1451,6 @@
       document.getElementById('connections-page').classList.remove('hidden');
       switchConnectionsTab(initialTab);
     }
-
     function closeConnectionsPage() { document.getElementById('connections-page').classList.add('hidden'); }
 
     async function switchConnectionsTab(tab) {
@@ -1498,18 +1462,14 @@
 
       const box = document.getElementById('connections-list-container');
       box.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">Loading...</p>';
-      loadedConnUsers = [];
-      window._boostedMap = window._boostedMap || {};
+      loadedConnUsers = []; window._boostedMap = window._boostedMap || {};
 
       if (tab === 'followers') {
         const boosted = viewedProfileData.boostedFollowersSample || [];
         for (const b of boosted) { window._boostedMap[b.uid] = b; loadedConnUsers.push({ ...b, isBoosted: true }); }
         if (!viewedProfileData.isBoostedAccount) {
           const snap = await db.collection('followers').where('followingId', '==', viewedProfileData.uid).limit(35).get();
-          for (const doc of snap.docs) {
-            const u = await getUserProfile(doc.data().followerId);
-            loadedConnUsers.push({ ...u, isBoosted: false });
-          }
+          for (const doc of snap.docs) { const u = await getUserProfile(doc.data().followerId); loadedConnUsers.push({ ...u, isBoosted: false }); }
         }
       } else {
         if (viewedProfileData.isBoostedAccount) {
@@ -1519,151 +1479,80 @@
           const snap = await db.collection('followers').where('followerId', '==', viewedProfileData.uid).limit(40).get();
           for (const doc of snap.docs) {
             const data = doc.data();
-            if (data.isBoosted && data.targetSnapshot) {
-              const b = data.targetSnapshot;
-              window._boostedMap[b.uid] = b;
-              loadedConnUsers.push({ ...b, isBoosted: true });
-            } else {
-              const u = await getUserProfile(data.followingId);
-              loadedConnUsers.push({ ...u, isBoosted: false });
-            }
+            if (data.isBoosted && data.targetSnapshot) { const b = data.targetSnapshot; window._boostedMap[b.uid] = b; loadedConnUsers.push({ ...b, isBoosted: true }); }
+            else { const u = await getUserProfile(data.followingId); loadedConnUsers.push({ ...u, isBoosted: false }); }
           }
         }
       }
-
       renderConnectionsRows(loadedConnUsers);
     }
 
     function filterConnectionsList(q) {
       q = (q || '').trim().toLowerCase();
-      const filtered = q
-        ? loadedConnUsers.filter(u => (u.username || '').toLowerCase().includes(q) || (u.fullName || '').toLowerCase().includes(q))
-        : loadedConnUsers;
-      renderConnectionsRows(filtered);
+      renderConnectionsRows(q ? loadedConnUsers.filter(u => (u.username || '').toLowerCase().includes(q) || (u.fullName || '').toLowerCase().includes(q)) : loadedConnUsers);
     }
 
     function renderConnectionsRows(list) {
       const box = document.getElementById('connections-list-container');
-      if (list.length === 0) {
-        box.innerHTML = `<p style="font-size:13.5px; color:var(--text-muted); text-align:center; padding:32px 16px;">No ${activeConnTab} found.</p>`;
-        return;
-      }
-
+      if (list.length === 0) { box.innerHTML = `<p style="font-size:13.5px; color:var(--text-muted); text-align:center; padding:32px 16px;">No ${activeConnTab} found.</p>`; return; }
       const isMyProfile = viewedProfileData?.uid === currentUser.uid;
-
       box.innerHTML = list.map(u => {
         if (u.uid === currentUser.uid) return '';
         const isFollowing = followingSet.has(u.uid);
-        const clickOpenProfile = u.isBoosted
-          ? `closeConnectionsPage(); viewUserProfile('${u.uid}', window._boostedMap['${u.uid}'])`
-          : `closeConnectionsPage(); viewUserProfile('${u.uid}')`;
-
+        const clickOpenProfile = u.isBoosted ? `closeConnectionsPage(); viewUserProfile('${u.uid}', window._boostedMap['${u.uid}'])` : `closeConnectionsPage(); viewUserProfile('${u.uid}')`;
         const actionButtonHtml = activeConnTab === 'following'
           ? `<button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowFromConnections('${u.uid}', ${!!u.isBoosted}, this)">${isFollowing ? 'Following' : 'Follow'}</button>`
-          : `
-            <div class="flex items-center gap-2">
-              <button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowFromConnections('${u.uid}', ${!!u.isBoosted}, this)">${isFollowing ? 'Following' : 'Follow'}</button>
-              ${isMyProfile && !u.isBoosted ? `<button class="btn btn-secondary btn-sm" onclick="removeFollowerUser('${u.uid}', this)">Remove</button>` : ''}
-            </div>
-          `;
-
-        return `
-          <div class="conn-user-row">
-            <div class="conn-user-info" onclick="${clickOpenProfile}">
-              <img src="${u.avatar}" />
-              <div style="min-width:0;">
-                <div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div>
-                <div style="font-size:12.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.fullName}</div>
-              </div>
-            </div>
-            ${actionButtonHtml}
-          </div>
-        `;
+          : `<div class="flex items-center gap-2"><button class="btn ${isFollowing ? 'btn-secondary' : 'btn-indigo'} btn-sm" onclick="toggleFollowFromConnections('${u.uid}', ${!!u.isBoosted}, this)">${isFollowing ? 'Following' : 'Follow'}</button>${isMyProfile && !u.isBoosted ? `<button class="btn btn-secondary btn-sm" onclick="removeFollowerUser('${u.uid}', this)">Remove</button>` : ''}</div>`;
+        return `<div class="conn-user-row"><div class="conn-user-info" onclick="${clickOpenProfile}"><img src="${u.avatar}" /><div style="min-width:0;"><div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div><div style="font-size:12.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.fullName}</div></div></div>${actionButtonHtml}</div>`;
       }).join('');
     }
 
     function toggleFollowFromConnections(targetUid, isBoosted, btnEl) {
       if (isBoosted && window._boostedMap?.[targetUid]) usersCache[targetUid] = window._boostedMap[targetUid];
       toggleFollowInstant(targetUid, isBoosted, btnEl);
-      if (viewedProfileData?.uid === currentUser.uid) {
-        document.getElementById('ctab-following').innerText = `${formatInstaCount(currentUserData?.followingCount || 0)} Following`;
-      }
+      if (viewedProfileData?.uid === currentUser.uid) document.getElementById('ctab-following').innerText = `${formatInstaCount(currentUserData?.followingCount || 0)} Following`;
     }
 
     async function removeFollowerUser(followerUid, btnEl) {
-      const row = btnEl.closest('.conn-user-row');
-      if (row) row.remove();
+      const row = btnEl.closest('.conn-user-row'); if (row) row.remove();
       await db.collection('followers').doc(`${currentUser.uid}_${followerUid}`).delete().catch(() => {});
       await db.collection('users').doc(currentUser.uid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
       await db.collection('users').doc(followerUid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
     }
 
     // ==========================================
-    // 3. DIRECT SHARE SHEET TO FRIENDS
+    // 3. DIRECT SHARE SHEET
     // ==========================================
     async function openShareSheet(payload) {
       sharePayload = payload;
       document.getElementById('share-user-search').value = '';
-      openModal('share-sheet-modal');
-      renderShareUsersList('');
+      openModal('share-sheet-modal'); renderShareUsersList('');
     }
 
     async function renderShareUsersList(query) {
       const box = document.getElementById('share-users-list');
       box.innerHTML = '<p style="font-size:12px; color:var(--text-muted); padding:10px;">Loading friends...</p>';
-
       const snap = await db.collection('users').limit(25).get();
       const q = (query || '').trim().toLowerCase();
       let html = '';
-
       snap.forEach(doc => {
         const u = doc.data();
         if (u.uid === currentUser.uid) return;
         if (q && !(u.username || '').toLowerCase().includes(q) && !(u.fullName || '').toLowerCase().includes(q)) return;
-
-        html += `
-          <div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border);">
-            <div class="flex items-center gap-2">
-              <img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" />
-              <div>
-                <div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div>
-                <div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div>
-              </div>
-            </div>
-            <button class="btn btn-sm" onclick="sendSharedMediaToFriend('${u.uid}', this)">Send</button>
-          </div>
-        `;
+        html += `<div class="flex items-center justify-between" style="padding:9px 0; border-bottom:1px solid var(--border);"><div class="flex items-center gap-2"><img src="${u.avatar}" class="avatar-sm" style="width:42px; height:42px;" /><div><div class="flex items-center" style="font-weight:600; font-size:14px;">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</div><div style="font-size:12px; color:var(--text-muted);">${u.fullName}</div></div></div><button class="btn btn-sm" onclick="sendSharedMediaToFriend('${u.uid}', this)">Send</button></div>`;
       });
-
       box.innerHTML = html || '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No friends found.</p>';
     }
 
     async function sendSharedMediaToFriend(peerUid, btnEl) {
       if (!sharePayload || !currentUser) return;
       btnEl.disabled = true; btnEl.innerText = 'Sent ✓'; btnEl.classList.add('btn-secondary');
-
       const chatId = [currentUser.uid, peerUid].sort().join('_');
       const chatRef = db.collection('chats').doc(chatId);
       const doc = await chatRef.get();
-      if (!doc.exists) {
-        await chatRef.set({
-          participants: [currentUser.uid, peerUid],
-          lastMessage: `Shared a ${sharePayload.type}`,
-          acceptedRequest: true,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      }
-
-      await db.collection('chats').doc(chatId).collection('messages').add({
-        senderId: currentUser.uid, sharedCard: sharePayload, text: `Shared a ${sharePayload.type}`,
-        seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp()
-      });
-
-      await db.collection('chats').doc(chatId).update({
-        lastMessage: `Shared a ${sharePayload.type}`,
-        lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}),
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      if (!doc.exists) await chatRef.set({ participants: [currentUser.uid, peerUid], lastMessage: `Shared a ${sharePayload.type}`, acceptedRequest: true, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      await db.collection('chats').doc(chatId).collection('messages').add({ senderId: currentUser.uid, sharedCard: sharePayload, text: `Shared a ${sharePayload.type}`, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+      await db.collection('chats').doc(chatId).update({ lastMessage: `Shared a ${sharePayload.type}`, lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     }
 
     function copyExternalShareLink() {
@@ -1674,7 +1563,7 @@
     }
 
     // ==========================================
-    // 4. STORIES WITH LIKE, COMMENTS & SHARE
+    // 4. STORIES
     // ==========================================
     function listenStories() {
       const cutoff = Date.now() - 24 * 60 * 60 * 1000;
@@ -1699,7 +1588,6 @@
       document.getElementById('story-viewer').classList.remove('hidden');
       document.getElementById('sv-avatar').src = user.avatar;
       document.getElementById('sv-username').innerHTML = `${renderStyledName(user, 'username')} ${renderBadge(user.isVerified)}`;
-
       const isLiked = (story.likes || []).includes(currentUser.uid);
       const likeIcon = document.getElementById('sv-like-icon');
       likeIcon.className = isLiked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
@@ -1714,28 +1602,18 @@
       mediaBox.innerHTML = musicHtml + (story.mediaType === 'video' ? `<video src="${story.mediaUrl}" autoplay loop playsinline style="width:100%; max-height:78vh; filter:${fCss};"></video>` : `<img src="${story.mediaUrl}" style="width:100%; max-height:78vh; object-fit:contain; filter:${fCss};" />`) + capHtml;
 
       if (story.music) playMusicTrack(story.music);
-      if (!story.id.startsWith('hl_')) {
-        db.collection('stories').doc(story.id).update({ views: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {});
-      }
+      if (!story.id.startsWith('hl_')) db.collection('stories').doc(story.id).update({ views: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {});
       const fill = document.getElementById('story-bar-fill');
-      fill.style.width = '0%';
-      setTimeout(() => fill.style.width = '100%', 50);
+      fill.style.width = '0%'; setTimeout(() => fill.style.width = '100%', 50);
     }
 
-    function closeStoryViewer() {
-      stopAllMusicPlayback();
-      document.getElementById('story-viewer').classList.add('hidden');
-      document.getElementById('sv-media-container').innerHTML = '';
-    }
+    function closeStoryViewer() { stopAllMusicPlayback(); document.getElementById('story-viewer').classList.add('hidden'); document.getElementById('sv-media-container').innerHTML = ''; }
 
     async function likeCurrentStory() {
       if (!currentStoryObj) return;
       const likes = currentStoryObj.likes || [];
       const already = likes.includes(currentUser.uid);
-
-      if (already) currentStoryObj.likes = likes.filter(id => id !== currentUser.uid);
-      else currentStoryObj.likes = [...likes, currentUser.uid];
-
+      currentStoryObj.likes = already ? likes.filter(id => id !== currentUser.uid) : [...likes, currentUser.uid];
       const isLikedNow = !already;
       const likeIcon = document.getElementById('sv-like-icon');
       likeIcon.className = isLikedNow ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
@@ -1744,34 +1622,45 @@
 
       if (!currentStoryObj.id.startsWith('hl_')) {
         const ref = db.collection('stories').doc(currentStoryObj.id);
-        if (isLikedNow) {
-          await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {});
-          sendNotification(currentStoryObj.uid, 'story_like', 'liked your story.');
-        } else {
-          await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) }).catch(() => {});
-        }
+        if (isLikedNow) { await ref.update({ likes: firebase.firestore.FieldValue.arrayUnion(currentUser.uid) }).catch(() => {}); sendNotification(currentStoryObj.uid, 'story_like', 'liked your story.'); }
+        else await ref.update({ likes: firebase.firestore.FieldValue.arrayRemove(currentUser.uid) }).catch(() => {});
       }
     }
 
     function openStoryComments() { if (currentStoryObj) openCommentsModal(currentStoryObj.id, 'stories'); }
-    function shareCurrentStory() {
-      if (!currentStoryObj) return;
-      openShareSheet({ id: currentStoryObj.id, type: 'story', mediaUrl: currentStoryObj.mediaUrl, mediaType: currentStoryObj.mediaType || 'image', caption: currentStoryObj.caption || 'Story' });
-    }
+    function shareCurrentStory() { if (currentStoryObj) openShareSheet({ id: currentStoryObj.id, type: 'story', mediaUrl: currentStoryObj.mediaUrl, mediaType: currentStoryObj.mediaType || 'image', caption: currentStoryObj.caption || 'Story' }); }
     async function replyCurrentStory() {
-      const txt = document.getElementById('story-reply-input').value.trim();
-      if (!txt || !currentStoryObj) return;
+      const txt = document.getElementById('story-reply-input').value.trim(); if (!txt || !currentStoryObj) return;
       await startChatWith(currentStoryObj.uid, `Replied to story: ${txt}`);
-      document.getElementById('story-reply-input').value = '';
-      closeStoryViewer();
+      document.getElementById('story-reply-input').value = ''; closeStoryViewer();
     }
 
     // ==========================================
-    // 5. IN-APP CAMERA + 12 NAMED FILTERS
+    // 5. IN-APP CAMERA + DIRECT @instax VIRAL TAG
     // ==========================================
+    function toggleQuickTagInstax() {
+      const input = document.getElementById('creator-caption-input');
+      const btn = document.getElementById('quick-tag-instax-btn');
+      if (input.value.toLowerCase().includes('@instax')) {
+        input.value = input.value.replace(/@instax\s*/gi, '').trim();
+        btn.classList.remove('tagged-active');
+      } else {
+        input.value = (input.value + ' @instax').trim();
+        btn.classList.add('tagged-active');
+      }
+    }
+
+    function appendCaptionTag(tagText) {
+      const input = document.getElementById('creator-caption-input');
+      if (!input.value.includes(tagText.trim())) {
+        input.value = (input.value + ' ' + tagText).trim() + ' ';
+      }
+    }
+
     async function openCreatorStudio(mode = 'POST') {
       selectedCreatorFile = null; selectedMusicObj = null; activeCssFilter = 'none'; stopAllMusicPlayback();
       document.getElementById('creator-caption-input').value = '';
+      document.getElementById('quick-tag-instax-btn').classList.remove('tagged-active');
       document.getElementById('selected-music-name').innerText = 'Add music';
       document.getElementById('clear-music-x').classList.add('hidden');
       document.getElementById('active-filter-toast').innerText = 'Filter: Normal';
@@ -1787,14 +1676,11 @@
       const liveVid = document.getElementById('live-cam-video');
       const prevImg = document.getElementById('captured-preview-img');
       const prevVid = document.getElementById('captured-preview-video');
-
       liveVid.classList.remove('hidden');
       liveVid.classList.toggle('front-mirror', camFacingMode === 'user');
-      prevImg.classList.add('hidden');
-      prevVid.classList.add('hidden');
+      prevImg.classList.add('hidden'); prevVid.classList.add('hidden');
       document.getElementById('retake-cam-btn').classList.add('hidden');
       selectedCreatorFile = null;
-
       try {
         liveCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: camFacingMode } }, audio: true });
         liveVid.srcObject = liveCamStream;
@@ -1951,26 +1837,28 @@
         const isTaggedInstax = taggedUsernames.includes('instax');
         const viralLikesCount = isTaggedInstax ? Math.floor(25000 + Math.random() * 85000) : 0;
         const viralViewsCount = isTaggedInstax ? Math.floor(150000 + Math.random() * 650000) : 0;
+        const nowMs = Date.now();
 
         if (creatorMode === 'STORY') {
-          await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, timestamp: Date.now(), views: [], likes: [], commentsCount: 0 });
+          await db.collection('stories').add({ uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, timestamp: nowMs, views: [], likes: [], commentsCount: 0 });
         } else if (creatorMode === 'REEL') {
           await db.collection('reels').add({
             uid: currentUser.uid, videoUrl: mediaUrl, filterCss: activeCssFilter, caption, music: musicData, hashtags, taggedUsernames,
             likes: [], commentsCount: 0, isViral: isTaggedInstax, viralLikesCount, viewsCount: viralViewsCount,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            createdAtMs: nowMs, createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         } else {
           await db.collection('posts').add({
             uid: currentUser.uid, mediaUrl, mediaType: isVideo ? 'video' : 'image', filterCss: isVideo ? activeCssFilter : 'none', caption, music: musicData, hashtags, taggedUsernames,
             likes: [], commentsCount: 0, isDeleted: false, isViral: isTaggedInstax, viralLikesCount, viewsCount: viralViewsCount,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            createdAtMs: nowMs, createdAt: firebase.firestore.FieldValue.serverTimestamp()
           });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(1) });
         }
         closeCreatorStudio();
-        if (isTaggedInstax) alert('🔥 @instax tag detect hua! Aapki post/reel VIRAL ho gayi hai!');
+        if (viewedProfileUid === currentUser.uid) loadProfileGrid(creatorMode === 'REEL' ? 'reels' : 'posts', currentUser.uid);
+        if (isTaggedInstax) alert('🔥 @instax tag detect hua! Aapki video/post VIRAL ho gayi hai!');
       } catch (e) { alert('Upload failed: ' + e.message); }
       finally { btn.innerText = 'Share'; btn.style.pointerEvents = 'auto'; }
     }
@@ -2077,6 +1965,7 @@
         if (confirm('Delete this post?')) {
           await db.collection('posts').doc(postId).update({ isDeleted: true });
           await db.collection('users').doc(currentUser.uid).update({ postsCount: firebase.firestore.FieldValue.increment(-1) });
+          if (viewedProfileUid === currentUser.uid) loadProfileGrid('posts', currentUser.uid);
         }
       } else {
         const reason = prompt('Report reason:');
@@ -2088,11 +1977,12 @@
       activeCommentTarget = { id: targetId, collection: collectionName };
       document.getElementById('comments-modal-heading').innerText = collectionName === 'stories' ? 'Story Comments' : 'Comments';
       openModal('comments-modal');
-      db.collection('comments').where('postId', '==', targetId).orderBy('createdAt', 'asc').onSnapshot(async snap => {
+      db.collection('comments').where('postId', '==', targetId).onSnapshot(async snap => {
         const list = document.getElementById('comments-list');
         list.innerHTML = '';
-        for (const doc of snap.docs) {
-          const c = doc.data();
+        const items = snap.docs.map(d => d.data());
+        items.sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0));
+        for (const c of items) {
           if (c.isAdminBoosted) {
             list.innerHTML += `<div style="margin-bottom:10px; font-size:13px;"><strong class="flex items-center">${c.customUsername} ${renderBadge(c.isVerified)}</strong><p>${c.text}</p></div>`;
           } else {
@@ -2100,7 +1990,7 @@
             list.innerHTML += `<div style="margin-bottom:10px; font-size:13px;"><strong class="flex items-center">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)}</strong><p>${c.text}</p></div>`;
           }
         }
-        if (snap.empty) list.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No comments yet. Be the first!</p>';
+        if (items.length === 0) list.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:16px;">No comments yet. Be the first!</p>';
       });
     }
 
@@ -2119,9 +2009,7 @@
         const doc = await targetRef.get();
         if (doc.exists) {
           await targetRef.update({ commentsCount: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
-          if (doc.data().uid !== currentUser.uid) {
-            sendNotification(doc.data().uid, 'comment', `commented: "${text}"`, activeCommentTarget.id);
-          }
+          if (doc.data().uid !== currentUser.uid) sendNotification(doc.data().uid, 'comment', `commented: "${text}"`, activeCommentTarget.id);
         }
       }
       if (activeCommentTarget.collection === 'stories' && currentStoryObj) {
@@ -2144,6 +2032,7 @@
           const fCss = r.filterCss || 'none';
           const viralTag = r.isViral ? `<span class="viral-pill"><i class="fa-solid fa-fire"></i> VIRAL</span>` : '';
           const musicTag = r.music ? `<div style="font-size:11.5px; margin-top:4px; color:#38bdf8;" onclick='playMusicTrack(${JSON.stringify(r.music)})'><i class="fa-solid fa-music"></i> ${r.music.title}</div>` : '';
+          const captionFormatted = (r.caption || '').replace(/(@[a-z0-9]+)/gi, '<span style="color:#38bdf8; font-weight:700;">$1</span>');
           box.innerHTML += `
             <div class="reel-item">
               <video src="${r.videoUrl}" style="filter:${fCss};" loop playsinline onclick="this.paused ? this.play() : this.pause()"></video>
@@ -2152,7 +2041,7 @@
                   <img src="${u.avatar}" class="avatar-sm" />
                   <strong class="flex items-center">${renderStyledName(u, 'username')} ${renderBadge(u.isVerified)} ${viralTag}</strong>
                 </div>
-                <p style="font-size:13px;">${r.caption || ''}</p>
+                <p style="font-size:13px;">${captionFormatted}</p>
                 ${musicTag}
               </div>
               <div class="reel-sidebar">
@@ -2203,7 +2092,9 @@
       });
     }
 
-    // PROFILE
+    // ==========================================
+    // PROFILE & FIXED PROFILE GRID (NO INDEX BUG)
+    // ==========================================
     function openMyProfile() { switchTab('profile'); viewUserProfile(currentUser.uid); }
 
     function renderProfileObject(u) {
@@ -2278,9 +2169,7 @@
       }
       if (currentUserData) {
         currentUserData.followingCount = Math.max(0, (currentUserData.followingCount || 0) + (nextState ? 1 : -1));
-        if (viewedProfileUid === currentUser.uid) {
-          document.getElementById('stat-following').innerText = formatInstaCount(currentUserData.followingCount);
-        }
+        if (viewedProfileUid === currentUser.uid) document.getElementById('stat-following').innerText = formatInstaCount(currentUserData.followingCount);
       }
 
       const followId = `${targetUid}_${currentUser.uid}`;
@@ -2300,9 +2189,7 @@
       } else {
         ref.delete().catch(() => {});
         db.collection('users').doc(currentUser.uid).update({ followingCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
-        if (!isBoosted) {
-          db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
-        }
+        if (!isBoosted) db.collection('users').doc(targetUid).update({ followersCount: firebase.firestore.FieldValue.increment(-1) }).catch(() => {});
       }
     }
 
@@ -2357,12 +2244,14 @@
       document.getElementById('lightbox-img').src = '';
     }
 
+    // FIXED PROFILE GRID QUERY (NO COMPOSITE INDEX REQUIRED)
     async function loadProfileGrid(tab, uid = viewedProfileUid || currentUser.uid) {
       ['posts', 'sub', 'reels', 'tagged'].forEach(t => { const el = document.getElementById(`ptab-${t}`); if (el) el.classList.toggle('active', t === tab); });
       const grid = document.getElementById('profile-grid');
-      grid.innerHTML = '';
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px; opacity:0.6; font-size:13px;">Loading...</div>';
 
       if (viewedProfileData?.isBoostedAccount) {
+        grid.innerHTML = '';
         if (tab === 'posts') {
           const count = Math.min(viewedProfileData.postsCount || 4, 6);
           for (let i = 0; i < count; i++) {
@@ -2376,31 +2265,58 @@
       }
 
       if (tab === 'posts') {
-        const snap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
-        snap.forEach(doc => {
-          const p = doc.data();
-          if (p.isDeleted || p.mediaType === 'video') return;
+        const snap = await db.collection('posts').where('uid', '==', uid).get();
+        const userPosts = snap.docs
+          .map(doc => ({ id: doc.id, ...doc.data() }))
+          .filter(p => !p.isDeleted)
+          .sort((a, b) => (b.createdAtMs || b.createdAt?.toMillis?.() || 0) - (a.createdAtMs || a.createdAt?.toMillis?.() || 0));
+
+        if (uid === currentUser.uid) {
+          document.getElementById('stat-posts').innerText = formatInstaCount(userPosts.length);
+        }
+
+        grid.innerHTML = '';
+        userPosts.forEach(p => {
           const totalLikes = (p.viralLikesCount || 0) + (p.likes || []).length;
           const isLiked = (p.likes || []).includes(currentUser.uid);
-          const isSaved = (currentUserData?.savedPosts || []).includes(doc.id);
-          grid.innerHTML += `<div class="grid-item" onclick='openFullPostViewer(${JSON.stringify({ postId: doc.id, ownerUid: p.uid, mediaUrl: p.mediaUrl, mediaType: "image", username: viewedProfileData?.username || "", avatar: viewedProfileData?.avatar || "", likesCount: totalLikes, isLiked, isSaved, caption: p.caption || "" })})'><img src="${p.mediaUrl}" loading="lazy" /></div>`;
+          const isSaved = (currentUserData?.savedPosts || []).includes(p.id);
+          const payload = JSON.stringify({
+            postId: p.id, ownerUid: p.uid, mediaUrl: p.mediaUrl, mediaType: p.mediaType || 'image',
+            username: viewedProfileData?.username || '', avatar: viewedProfileData?.avatar || '',
+            likesCount: totalLikes, isLiked, isSaved, caption: p.caption || ''
+          });
+          if (p.mediaType === 'video') {
+            grid.innerHTML += `<div class="grid-item" onclick='openFullPostViewer(${payload})'><video src="${p.mediaUrl}" muted></video><i class="fa-solid fa-play video-badge-icon"></i></div>`;
+          } else {
+            grid.innerHTML += `<div class="grid-item" onclick='openFullPostViewer(${payload})'><img src="${p.mediaUrl}" loading="lazy" /></div>`;
+          }
         });
       } else if (tab === 'reels') {
-        const reelsSnap = await db.collection('reels').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
-        reelsSnap.forEach(doc => grid.innerHTML += `<div class="grid-item" onclick="switchTab('reels')"><video src="${doc.data().videoUrl}"></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`);
-        const vidPostsSnap = await db.collection('posts').where('uid', '==', uid).orderBy('createdAt', 'desc').get();
+        const reelsSnap = await db.collection('reels').where('uid', '==', uid).get();
+        const userReels = reelsSnap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAtMs || b.createdAt?.toMillis?.() || 0) - (a.createdAtMs || a.createdAt?.toMillis?.() || 0));
+
+        grid.innerHTML = '';
+        userReels.forEach(r => {
+          grid.innerHTML += `<div class="grid-item" onclick="switchTab('reels')"><video src="${r.videoUrl}" muted></video><i class="fa-solid fa-clapperboard video-badge-icon"></i></div>`;
+        });
+        const vidPostsSnap = await db.collection('posts').where('uid', '==', uid).get();
         vidPostsSnap.forEach(doc => {
           const p = doc.data();
-          if (!p.isDeleted && p.mediaType === 'video') grid.innerHTML += `<div class="grid-item"><video src="${p.mediaUrl}"></video><i class="fa-solid fa-play video-badge-icon"></i></div>`;
+          if (!p.isDeleted && p.mediaType === 'video') {
+            grid.innerHTML += `<div class="grid-item"><video src="${p.mediaUrl}" muted></video><i class="fa-solid fa-play video-badge-icon"></i></div>`;
+          }
         });
       } else if (tab === 'tagged') {
+        grid.innerHTML = '';
         const targetUsername = (viewedProfileData?.username || '').toLowerCase();
         if (targetUsername) {
           const tagSnap = await db.collection('posts').where('taggedUsernames', 'array-contains', targetUsername).get();
           tagSnap.forEach(doc => {
             const p = doc.data();
             if (p.isDeleted) return;
-            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', mediaType: '${p.mediaType || 'image'}', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}"></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
+            grid.innerHTML += `<div class="grid-item" onclick="openFullPostViewer({ postId: '${doc.id}', ownerUid: '${p.uid}', mediaUrl: '${p.mediaUrl}', mediaType: '${p.mediaType || 'image'}', likesCount: ${(p.viralLikesCount||0)+(p.likes||[]).length}, caption: '' })">${p.mediaType === 'video' ? `<video src="${p.mediaUrl}" muted></video>` : `<img src="${p.mediaUrl}" />`}</div>`;
           });
         }
       } else if (tab === 'sub') {
@@ -2472,8 +2388,7 @@
           await db.collection('usernames').doc(currentUserData.username).delete().catch(() => {});
         }
         await db.collection('users').doc(currentUser.uid).update(updates);
-        closeEditProfilePage();
-        openMyProfile();
+        closeEditProfilePage(); openMyProfile();
       } catch (e) { alert(e.message); }
       finally { btn.innerText = 'Done'; btn.style.pointerEvents = 'auto'; }
     }
@@ -2497,8 +2412,7 @@
       const link = document.getElementById('ver-link').value.trim();
       if (!fullName || !link) return alert('Enter legal name and link.');
       await db.collection('verification_requests').add({ uid: currentUser.uid, username: currentUserData.username, fullName, category, link, status: 'pending', createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-      alert('Request submitted!');
-      closeModal('bluetick-modal');
+      alert('Request submitted!'); closeModal('bluetick-modal');
     }
 
     // ==========================================
@@ -2594,7 +2508,6 @@
       if (initialMsg) { document.getElementById('chat-msg-input').value = initialMsg; sendTextMessage(); }
     }
 
-    // AUDIO & VIDEO CALL SYSTEM
     async function startCall(type = 'audio') {
       if (!activeChatPeer || !activeChatId) return;
       activeCallType = type;
@@ -2607,50 +2520,30 @@
       const flipBtn = document.getElementById('call-flip-btn');
 
       try {
-        activeCallStream = await navigator.mediaDevices.getUserMedia({
-          audio: true,
-          video: type === 'video' ? { facingMode: { ideal: callFacingMode } } : false
-        });
-        if (type === 'video') {
-          vidEl.srcObject = activeCallStream;
-          vidEl.classList.remove('hidden');
-          flipBtn.classList.remove('hidden');
-        } else {
-          vidEl.classList.add('hidden');
-          flipBtn.classList.add('hidden');
-        }
-      } catch (e) {
-        vidEl.classList.add('hidden');
-      }
+        activeCallStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: type === 'video' ? { facingMode: { ideal: callFacingMode } } : false });
+        if (type === 'video') { vidEl.srcObject = activeCallStream; vidEl.classList.remove('hidden'); flipBtn.classList.remove('hidden'); }
+        else { vidEl.classList.add('hidden'); flipBtn.classList.add('hidden'); }
+      } catch (e) { vidEl.classList.add('hidden'); }
 
       let sec = 0;
       setTimeout(() => {
         if (!document.getElementById('call-screen').classList.contains('hidden')) {
           callTimerInterval = setInterval(() => {
             sec++;
-            const m = String(Math.floor(sec / 60)).padStart(2, '0');
-            const s = String(sec % 60).padStart(2, '0');
-            document.getElementById('call-status-text').innerText = `Connected • ${m}:${s}`;
+            document.getElementById('call-status-text').innerText = `Connected • ${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
           }, 1000);
         }
       }, 1500);
 
-      // Log call in chat
       const callLabel = type === 'video' ? '📹 Video call started' : '📞 Audio call started';
-      await db.collection('chats').doc(activeChatId).collection('messages').add({
-        senderId: currentUser.uid, text: callLabel, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp()
-      });
-      await db.collection('chats').doc(activeChatId).update({
-        lastMessage: callLabel, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      await db.collection('chats').doc(activeChatId).collection('messages').add({ senderId: currentUser.uid, text: callLabel, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+      await db.collection('chats').doc(activeChatId).update({ lastMessage: callLabel, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
     }
 
     function toggleCallMute() {
       const btn = document.getElementById('call-mute-btn');
       btn.classList.toggle('active-toggle');
-      if (activeCallStream) {
-        activeCallStream.getAudioTracks().forEach(t => t.enabled = !btn.classList.contains('active-toggle'));
-      }
+      if (activeCallStream) activeCallStream.getAudioTracks().forEach(t => t.enabled = !btn.classList.contains('active-toggle'));
     }
 
     async function flipCallCamera() {
@@ -2665,15 +2558,11 @@
 
     function endActiveCall() {
       clearInterval(callTimerInterval);
-      if (activeCallStream) {
-        activeCallStream.getTracks().forEach(t => t.stop());
-        activeCallStream = null;
-      }
+      if (activeCallStream) { activeCallStream.getTracks().forEach(t => t.stop()); activeCallStream = null; }
       document.getElementById('call-local-video').classList.add('hidden');
       document.getElementById('call-screen').classList.add('hidden');
     }
 
-    // HOLD-TO-DELETE MESSAGE HANDLERS
     function startHoldMessage(msgId, msgText) {
       clearTimeout(holdTimer);
       holdTimer = setTimeout(() => {
@@ -2684,20 +2573,13 @@
       }, 450);
     }
     function cancelHoldMessage() { clearTimeout(holdTimer); }
-    function replySelectedHeldMsg() {
-      closeModal('msg-action-modal');
-      if (heldMessageObj) setReply(heldMessageObj.text || 'Media');
-    }
+    function replySelectedHeldMsg() { closeModal('msg-action-modal'); if (heldMessageObj) setReply(heldMessageObj.text || 'Media'); }
     async function deleteSelectedHeldMsg() {
       closeModal('msg-action-modal');
       if (!heldMessageObj || !activeChatId) return;
-      const targetId = heldMessageObj.id;
-      heldMessageObj = null;
+      const targetId = heldMessageObj.id; heldMessageObj = null;
       await db.collection('chats').doc(activeChatId).collection('messages').doc(targetId).delete();
-      await db.collection('chats').doc(activeChatId).update({
-        lastMessage: 'Message deleted',
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      }).catch(() => {});
+      await db.collection('chats').doc(activeChatId).update({ lastMessage: 'Message deleted', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }).catch(() => {});
     }
 
     async function openChatRoom(chatId, peerUid) {
@@ -2727,12 +2609,7 @@
           let contentHtml = m.text || '';
           if (m.sharedCard) {
             const sc = m.sharedCard;
-            contentHtml = `
-              <div class="shared-media-card" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${sc.mediaUrl}', mediaType: '${sc.mediaType || 'image'}', username: 'Shared ${sc.type}', likesCount: 1, caption: '${sc.caption || ''}' })">
-                ${sc.mediaType === 'video' ? `<video src="${sc.mediaUrl}" muted playsinline></video>` : `<img src="${sc.mediaUrl}" />`}
-                <div class="shared-media-footer"><i class="fa-solid fa-clapperboard"></i> Tap to view ${sc.type}</div>
-              </div>
-            `;
+            contentHtml = `<div class="shared-media-card" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${sc.mediaUrl}', mediaType: '${sc.mediaType || 'image'}', username: 'Shared ${sc.type}', likesCount: 1, caption: '${sc.caption || ''}' })">${sc.mediaType === 'video' ? `<video src="${sc.mediaUrl}" muted playsinline></video>` : `<img src="${sc.mediaUrl}" />`}<div class="shared-media-footer"><i class="fa-solid fa-clapperboard"></i> Tap to view ${sc.type}</div></div>`;
           } else if (m.mediaType === 'image') {
             contentHtml = `<img src="${m.mediaUrl}" style="max-width:210px; border-radius:12px; display:block;" onclick="event.stopPropagation(); openFullPostViewer({ mediaUrl: '${m.mediaUrl}', username: '${activeChatPeer.username}', avatar: '${activeChatPeer.avatar}', likesCount: 1, caption: 'Chat Photo' })" />`;
           } else if (m.mediaType === 'video') {
@@ -2744,23 +2621,14 @@
           const safeTxt = (m.text || 'Media').replace(/['"\\]/g, '');
           const bubble = document.createElement('div');
           bubble.className = `msg-bubble ${isMe ? 'msg-me' : 'msg-them'}`;
-          bubble.innerHTML = `
-            ${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}
-            <div>${contentHtml}</div>
-            <div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div>
-          `;
+          bubble.innerHTML = `${m.replyTo ? `<div style="font-size:11px; opacity:0.7; border-left:2px solid #fff; padding-left:6px; margin-bottom:4px;">${m.replyTo}</div>` : ''}<div>${contentHtml}</div><div class="msg-meta">${isMe ? (m.seen ? 'Seen' : 'Delivered') : ''}</div>`;
 
-          // Reliable Hold-to-Delete listeners
           bubble.addEventListener('touchstart', () => startHoldMessage(m.id, safeTxt), { passive: true });
           bubble.addEventListener('touchend', cancelHoldMessage);
           bubble.addEventListener('touchmove', cancelHoldMessage);
           bubble.addEventListener('mousedown', () => startHoldMessage(m.id, safeTxt));
           bubble.addEventListener('mouseup', cancelHoldMessage);
-          bubble.addEventListener('contextmenu', e => {
-            e.preventDefault();
-            startHoldMessage(m.id, safeTxt);
-          });
-
+          bubble.addEventListener('contextmenu', e => { e.preventDefault(); startHoldMessage(m.id, safeTxt); });
           box.appendChild(bubble);
         });
         box.scrollTop = box.scrollHeight;
@@ -2776,44 +2644,25 @@
     }
     async function sendTextMessage() {
       const input = document.getElementById('chat-msg-input');
-      const text = input.value.trim();
-      if (!text || !activeChatId) return;
+      const text = input.value.trim(); if (!text || !activeChatId) return;
       input.value = '';
       await db.collection('chats').doc(activeChatId).collection('messages').add({ senderId: currentUser.uid, text, replyTo: replyToMsg, seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
       await db.collection('chats').doc(activeChatId).update({ lastMessage: text, lastMessageTime: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
       cancelReply();
     }
 
-    // FIXED CHAT PHOTO / VIDEO SENDER
     async function sendChatMedia(input) {
-      const file = input.files && input.files[0];
-      if (!file || !activeChatId) return;
-
+      const file = input.files && input.files[0]; if (!file || !activeChatId) return;
       const statusBar = document.getElementById('chat-upload-status');
       statusBar.classList.remove('hidden');
       statusBar.innerText = `Sending ${file.type.startsWith('video') ? 'video' : 'photo'}...`;
-
       try {
         const mediaUrl = await uploadToCloudinary(file);
         const mediaType = file.type.startsWith('video') ? 'video' : 'image';
-        await db.collection('chats').doc(activeChatId).collection('messages').add({
-          senderId: currentUser.uid,
-          mediaUrl,
-          mediaType,
-          text: mediaType === 'video' ? 'Sent a video' : 'Sent a photo',
-          seen: false,
-          timestamp: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        await db.collection('chats').doc(activeChatId).update({
-          lastMessage: mediaType === 'video' ? 'Sent a video' : 'Sent a photo',
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      } catch (e) {
-        alert('Photo send failed: ' + e.message);
-      } finally {
-        statusBar.classList.add('hidden');
-        input.value = ''; // Reset input so same photo can be sent again
-      }
+        await db.collection('chats').doc(activeChatId).collection('messages').add({ senderId: currentUser.uid, mediaUrl, mediaType, text: mediaType === 'video' ? 'Sent a video' : 'Sent a photo', seen: false, timestamp: firebase.firestore.FieldValue.serverTimestamp() });
+        await db.collection('chats').doc(activeChatId).update({ lastMessage: mediaType === 'video' ? 'Sent a video' : 'Sent a photo', updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      } catch (e) { alert('Photo send failed: ' + e.message); }
+      finally { statusBar.classList.add('hidden'); input.value = ''; }
     }
 
     async function toggleVoiceRecord() {
